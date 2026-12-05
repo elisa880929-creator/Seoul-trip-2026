@@ -9,7 +9,7 @@
 :root{
   --paper:#fbfaf6; --ink:#292825; --muted:#77766f; --line:#393832;
   --butter:#f5edc9; --coral:#e99580; --sage:#cbd6cb; --blue:#dce8e9;
-  --white:#fffefa; --soft:#f2f0e9;
+  --white:#fffefa; --soft:#f2f0e9; --sheep-wool:#faf7ee; --sheep-skin:#22211e;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -22,15 +22,15 @@ button{font:inherit}
 .kicker{font-size:11px;letter-spacing:.22em;color:var(--muted);font-weight:700}
 h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:12px 0 8px;font-weight:900}
 .subtitle{color:var(--muted);font-size:14px;margin:0}
-.hero-art{width:min(520px,100%);height:180px;margin:18px auto 0;display:block}
+.hero-art{width:min(680px,100%);height:210px;margin:18px auto 0;display:block}
 .stamp{display:inline-block;border:1.5px solid var(--ink);border-radius:50%;padding:7px 13px;font-size:11px;transform:rotate(-7deg);margin-top:15px}
 .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 28px}
 .summary div{background:var(--white);border:1px solid #dedbd1;border-radius:14px;padding:12px;text-align:center}
 .summary strong{display:block;font-size:18px}.summary span{font-size:11px;color:var(--muted)}
 .section-label{font-size:11px;letter-spacing:.18em;color:var(--muted);font-weight:800;margin:24px 0 10px}
-.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;position:sticky;top:0;z-index:10;background:rgba(251,250,246,.94);backdrop-filter:blur(8px);padding:10px 0 12px}
-.tab{border:1.5px solid var(--line);background:var(--white);border-radius:12px;padding:10px 4px;cursor:pointer;transition:.2s}
-.tab b{display:block;font-size:14px}.tab small{font-size:10px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;position:sticky;top:0;z-index:10;background:rgba(251,250,246,.94);backdrop-filter:blur(8px);padding:10px 0 12px}
+.tab{border:1.5px solid var(--line);background:var(--white);border-radius:12px;padding:10px 4px;cursor:pointer;transition:.2s;text-align:center}
+.tab b{display:block;font-size:13px}.tab small{font-size:10px;color:var(--muted)}
 .tab[aria-selected="true"]{background:var(--butter);box-shadow:3px 3px 0 var(--ink);transform:translate(-1px,-1px)}
 .day-panel{display:none;padding:18px 0 42px}.day-panel.active{display:block;animation:fade .25s ease}
 @keyframes fade{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
@@ -41,8 +41,8 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 .day-illustration{width:100%;height:150px;background:var(--white);border:1px solid #e4e0d6;border-radius:18px;padding:8px}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .card{background:var(--white);border:1.3px solid #d9d6cc;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.card-top{height:145px;background:#fffefa;display:flex;align-items:center;justify-content:center;border-bottom:1px dashed #dedbd1}
-.card-top svg{width:100%;height:100%;max-width:300px}
+.card-top{height:155px;background:#fffefa;display:flex;align-items:center;justify-content:center;border-bottom:1px dashed #dedbd1;padding:8px}
+.card-top svg{width:100%;height:100%;max-width:320px}
 .card-body{padding:15px 17px 17px;display:flex;flex-direction:column;flex:1}
 .time{font-size:11px;color:#8b766c;font-weight:800;letter-spacing:.08em}
 .card h3{font-size:18px;margin:3px 0 7px}
@@ -52,14 +52,38 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 .links a:hover{background:var(--butter);border-color:var(--ink)}
 .note{margin-top:18px;background:#f4f1e7;border-left:3px solid var(--coral);padding:12px 15px;border-radius:0 12px 12px 0;font-size:12px;color:#5f5c54}
 .note strong{color:var(--ink)}
-.footer{border-top:1px solid #d9d6cc;padding:24px 0 42px;text-align:center;color:var(--muted);font-size:11px}
-.doodle{stroke:#292825;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+
+/* 行前攻略區塊樣式 */
+.prep-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:18px}
+.prep-box{background:var(--white);border:1.3px solid #d9d6cc;border-radius:16px;padding:20px}
+.prep-box h3{margin:0 0 14px;font-size:17px;display:flex;align-items:center;gap:8px;border-bottom:1px dashed #dedbd1;padding-bottom:10px}
+.info-table{width:100%;border-collapse:collapse;font-size:13px}
+.info-table th,.info-table td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #f0ede4}
+.info-table th{width:32%;color:var(--muted);font-weight:700}
+.copy-badge{cursor:pointer;font-size:11px;background:var(--soft);border:1px solid #d5d1c4;border-radius:6px;padding:2px 8px;margin-left:6px;transition:.15s}
+.copy-badge:hover{background:var(--butter);border-color:var(--ink)}
+.check-list{list-style:none;padding:0;margin:0}
+.check-item{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px dashed #ede9de;font-size:13.5px}
+.check-item:last-child{border-bottom:none}
+.check-item input[type="checkbox"]{width:18px;height:18px;accent-color:#e99580;cursor:pointer}
+.check-item input[type="checkbox"]:checked + span{text-decoration:line-through;color:var(--muted)}
+
+/* 向量塗鴉與笑笑羊元素共用 */
+.doodle{stroke:#292825;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .fill-yellow{fill:#f7efc9}.fill-coral{fill:#e99580}.fill-sage{fill:#cbd6cb}.fill-blue{fill:#dce8e9}.fill-white{fill:#fffefa}
-@media(max-width:650px){
- .wrap{width:min(100% - 24px,560px)}.hero{padding-top:30px}.hero-art{height:140px}
- .tabs{grid-template-columns:repeat(3,1fr);gap:7px}.tab{padding:8px 3px}
- .day-head{grid-template-columns:1fr 118px;gap:10px}.day-illustration{height:112px}
- .cards{grid-template-columns:1fr}.card-top{height:135px}
+.sheep-skin{fill:#242320;stroke:#242320;stroke-width:2.5;stroke-linejoin:round}
+.sheep-fleece{fill:#faf7ee;stroke:#292825;stroke-width:3}
+.eye-w{fill:#ffffff;stroke:#292825;stroke-width:1.5}
+.eye-p{fill:#292825}
+
+.footer{border-top:1px solid #d9d6cc;padding:24px 0 42px;text-align:center;color:var(--muted);font-size:11px}
+
+@media(max-width:768px){
+ .wrap{width:min(100% - 24px,560px)}.hero{padding-top:30px}.hero-art{height:160px}
+ .tabs{grid-template-columns:repeat(4,1fr);gap:6px}.tab{padding:8px 2px}
+ .day-head{grid-template-columns:1fr 125px;gap:10px}.day-illustration{height:120px}
+ .prep-grid{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr}.card-top{height:140px}
  .summary{gap:6px}.summary div{padding:9px 4px}.summary strong{font-size:16px}
 }
 @media print{
@@ -72,23 +96,80 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
   <div class="kicker">A LITTLE WINTER ADVENTURE · SEOUL, KOREA</div>
   <h1>Seoul Winter Diary</h1>
   <p class="subtitle">首爾冬日旅行手帳・六天五夜</p>
-  <svg class="hero-art" viewBox="0 0 520 180" role="img" aria-label="手繪風滑雪人物與雪山插畫">
-    <path class="doodle" d="M30 145 Q100 120 155 143 T280 140 T490 137"/>
-    <path class="doodle fill-blue" d="M95 137 L174 52 L245 137 Z"/>
-    <path class="doodle fill-white" d="M145 83 L174 52 L202 85 L185 78 L173 91 L160 78 Z"/>
-    <path class="doodle fill-sage" d="M260 140 L340 66 L425 140 Z"/>
-    <path class="doodle fill-white" d="M316 89 L340 66 L369 94 L351 87 L339 99 L329 88 Z"/>
-    <circle cx="255" cy="48" r="17" class="doodle fill-yellow"/>
-    <path class="doodle" d="M255 20v-9 M255 85v-9 M227 48h-9 M292 48h-9 M235 28l-7-7 M276 69l7 7"/>
-    <g transform="translate(210 88) rotate(-8)">
-      <circle cx="0" cy="0" r="13" class="doodle fill-yellow"/>
-      <path class="doodle" d="M-10 -7 Q0 -22 12 -8" />
-      <path class="doodle" d="M-2 14 L-15 48 M8 13 L24 44 M-14 28 L-33 40 M17 27 L34 14"/>
-      <path class="doodle" d="M-28 54 Q0 62 34 48"/>
-      <path class="doodle fill-coral" d="M-13 16 Q0 8 14 17 L21 42 L-22 45 Z"/>
+  
+  <!-- 主頁圖：5 隻特色笑笑羊 (1.抽菸 2.雪球夾 3.拿大雪球 4.毛帽圍巾 5.拿長鞭) -->
+  <svg class="hero-art" viewBox="0 0 680 200" role="img" aria-label="5隻特色笑笑羊五人組">
+    <path class="doodle" d="M10 182 Q170 174 340 182 T670 179" stroke="#b0aba0"/>
+    <defs>
+      <!-- 笑笑羊基礎身體模板 -->
+      <g id="shaun-base">
+        <!-- 腳 -->
+        <path class="doodle" d="M-15 42 L-15 78 M15 42 L15 78"/>
+        <ellipse cx="-15" cy="80" rx="5" ry="3" class="sheep-skin"/>
+        <ellipse cx="15" cy="80" rx="5" ry="3" class="sheep-skin"/>
+        <!-- 羊毛身體 -->
+        <ellipse cx="0" cy="30" rx="34" ry="26" class="sheep-fleece"/>
+        <!-- 黑色頭部 -->
+        <path class="sheep-skin" d="M-10 -25 C-12 -38 12 -38 10 -25 C9 5 -9 5 -10 -25 Z"/>
+        <!-- 耳朵 -->
+        <path class="sheep-skin" d="M-10 -18 Q-28 -12 -32 -3 Q-25 5 -12 -10 Z"/>
+        <path class="sheep-skin" d="M10 -18 Q28 -12 32 -3 Q25 5 12 -10 Z"/>
+        <!-- 頭頂羊毛球 -->
+        <ellipse cx="0" cy="-30" rx="14" ry="9" class="sheep-fleece"/>
+        <!-- 眼睛 -->
+        <circle cx="-5" cy="-21" r="5" class="eye-w"/><circle cx="-4" cy="-21" r="2.2" class="eye-p"/>
+        <circle cx="5" cy="-21" r="5" class="eye-w"/><circle cx="4" cy="-21" r="2.2" class="eye-p"/>
+      </g>
+    </defs>
+
+    <!-- 羊 1：抽菸 (Smoking Shaun) -->
+    <g transform="translate(75 88)">
+      <use href="#shaun-base"/>
+      <!-- 手拿香菸 -->
+      <path class="doodle" d="M-18 25 Q-30 18 -26 0"/>
+      <line x1="-26" y1="0" x2="-38" y2="-4" stroke="#f4f4f4" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="-38" cy="-4" r="2" fill="#e99580"/>
+      <!-- 裊裊輕煙 -->
+      <path class="doodle" d="M-42 -6 Q-48 -14 -42 -22 T-45 -34" stroke="#c0bdb2" stroke-width="2"/>
     </g>
-    <path class="doodle" d="M55 40q8-12 16 0q8-12 16 0 M440 47q8-12 16 0q8-12 16 0"/>
-    <path class="doodle" d="M470 92l5 8 9 2-9 3-5 8-3-8-8-3 8-2z"/>
+
+    <!-- 羊 2：拿雪球夾 (Snowball Maker Shaun) -->
+    <g transform="translate(205 88)">
+      <use href="#shaun-base"/>
+      <!-- 手拿黃色小鴨雪球夾 -->
+      <path class="doodle" d="M20 28 Q36 26 34 8"/>
+      <line x1="34" y1="8" x2="48" y2="-6" stroke="#e99580" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M48 -8 Q58 -16 54 -2 C50 6 42 0 48 -8" fill="#f7efc9" stroke="#292825" stroke-width="2"/>
+    </g>
+
+    <!-- 羊 3：拿大雪球 (Giant Snowball Shaun) -->
+    <g transform="translate(340 88)">
+      <use href="#shaun-base"/>
+      <!-- 雙手捧雪球 -->
+      <path class="doodle" d="M-22 30 Q-15 15 0 16 M22 30 Q15 15 0 16"/>
+      <circle cx="0" cy="18" r="14" fill="#ffffff" stroke="#292825" stroke-width="2.8"/>
+      <path d="M-4 14 Q0 10 4 14" stroke="#d0e2e5" stroke-width="2" fill="none"/>
+    </g>
+
+    <!-- 羊 4：戴毛帽與圍巾 (Beanie & Scarf Shaun) -->
+    <g transform="translate(475 88)">
+      <!-- 圍巾 -->
+      <path d="M-16 -6 C-12 -2 12 -2 16 -6 L18 8 C10 12 -10 12 -18 8 Z" fill="#e99580" stroke="#292825" stroke-width="2.5"/>
+      <path d="M6 5 L8 28 L-4 28 L-2 5 Z" fill="#e99580" stroke="#292825" stroke-width="2.5"/>
+      <use href="#shaun-base"/>
+      <!-- 俏皮毛帽 -->
+      <path d="M-14 -32 Q0 -48 14 -32 Z" fill="#cbd6cb" stroke="#292825" stroke-width="2.5"/>
+      <circle cx="0" cy="-48" r="5" fill="#f5edc9" stroke="#292825" stroke-width="2"/>
+    </g>
+
+    <!-- 羊 5：拿長鞭 (Whip Shaun) -->
+    <g transform="translate(605 88)">
+      <use href="#shaun-base"/>
+      <!-- 手持長鞭 -->
+      <path class="doodle" d="M20 28 Q34 22 30 2"/>
+      <line x1="28" y1="6" x2="33" y2="-4" stroke="#77563d" stroke-width="4.5" stroke-linecap="round"/>
+      <path class="doodle" d="M33 -4 Q42 -20 60 -12 T48 16 T68 36" stroke="#292825" stroke-width="2.5"/>
+    </g>
   </svg>
   <div class="stamp">WINTER 2026—2027</div>
 </header>
@@ -100,9 +181,10 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
     <div><strong>SEOUL</strong><span>韓國・首爾</span></div>
   </div>
 
-  <div class="section-label">DAILY ITINERARY / 每日行程</div>
-  <nav class="tabs" role="tablist" aria-label="每日行程">
-    <button class="tab" role="tab" aria-selected="true" aria-controls="day1" id="tab1" data-day="day1"><b>DAY 01</b><small>12/29 抵達</small></button>
+  <div class="section-label">TRIP PLAN & ITINERARY / 行程指南</div>
+  <nav class="tabs" role="tablist" aria-label="行程導覽">
+    <button class="tab" role="tab" aria-selected="true" aria-controls="prep" id="tab0" data-day="prep"><b>行前攻略</b><small>準備＆入境</small></button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="day1" id="tab1" data-day="day1"><b>DAY 01</b><small>12/29 抵達</small></button>
     <button class="tab" role="tab" aria-selected="false" aria-controls="day2" id="tab2" data-day="day2"><b>DAY 02</b><small>12/30 滑雪</small></button>
     <button class="tab" role="tab" aria-selected="false" aria-controls="day3" id="tab3" data-day="day3"><b>DAY 03</b><small>12/31 跨年</small></button>
     <button class="tab" role="tab" aria-selected="false" aria-controls="day4" id="day4tab" data-day="day4"><b>DAY 04</b><small>01/01 明洞</small></button>
@@ -110,102 +192,653 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
     <button class="tab" role="tab" aria-selected="false" aria-controls="day6" id="tab6" data-day="day6"><b>DAY 06</b><small>01/03 弘大</small></button>
   </nav>
 
-  <section class="day-panel active" id="day1" role="tabpanel" aria-labelledby="tab1">
+  <!-- TAB 0: 行前攻略 (NEW) -->
+  <section class="day-panel active" id="prep" role="tabpanel" aria-labelledby="tab0">
+    <div class="day-head">
+      <div>
+        <div class="day-no">PREPARATION & ENTRY</div>
+        <h2>行前攻略與入境資訊</h2>
+        <p>確認行前證件、填寫入境卡資訊與隨身行李清單！</p>
+      </div>
+      <!-- 插畫：笑笑羊拿著護照與清單 -->
+      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="笑笑羊檢查清單與護照">
+        <use href="#shaun-base" transform="translate(68 55) scale(0.9)"/>
+        <!-- 綠色護照本 -->
+        <rect x="108" y="55" width="38" height="52" rx="4" fill="#cbd6cb" stroke="#292825" stroke-width="2.5"/>
+        <line x1="116" y1="70" x2="138" y2="70" stroke="#292825" stroke-width="2"/>
+        <line x1="116" y1="80" x2="134" y2="80" stroke="#292825" stroke-width="2"/>
+        <circle cx="127" cy="94" r="4" fill="#f7efc9" stroke="#292825" stroke-width="1.5"/>
+        <!-- 打勾符號裝飾 -->
+        <path class="doodle" d="M165 40 L174 50 L195 28" stroke="#e99580" stroke-width="4"/>
+      </svg>
+    </div>
+
+    <div class="prep-grid">
+      <!-- 住宿點與入境卡填寫資訊 -->
+      <div class="prep-box">
+        <h3>📍 入境卡 / Q-CODE 住宿與航班填寫條列</h3>
+        <table class="info-table">
+          <tr>
+            <th>住宿名稱 (Eng)</th>
+            <td>
+              <span id="hotel-en">Hongdae Stay / Airbnb Seoul</span>
+              <button class="copy-badge" onclick="copyText('hotel-en')">複製</button>
+            </td>
+          </tr>
+          <tr>
+            <th>住宿地址 (Eng)</th>
+            <td>
+              <span id="addr-en">Donggyo-ro, Mapo-gu, Seoul, Republic of Korea</span>
+              <button class="copy-badge" onclick="copyText('addr-en')">複製</button>
+            </td>
+          </tr>
+          <tr>
+            <th>住宿韓文地址</th>
+            <td>
+              <span id="addr-kr">서울특별시 마포구 동교로</span>
+              <button class="copy-badge" onclick="copyText('addr-kr')">複製</button>
+            </td>
+          </tr>
+          <tr>
+            <th>住宿聯絡電話</th>
+            <td>
+              <span id="hotel-tel">+82 2-1234-5678</span>
+              <button class="copy-badge" onclick="copyText('hotel-tel')">複製</button>
+            </td>
+          </tr>
+          <tr>
+            <th>去程航班 / 日期</th>
+            <td>12/29 20:00 桃園(TPE) ➔ 23:30 仁川(ICN)</td>
+          </tr>
+          <tr>
+            <th>入境健康 Q-CODE</th>
+            <td>出發前48小時內可線上申報填寫，或飛機上填寫紙本黃色健康卡。</td>
+          </tr>
+        </table>
+        <div class="links" style="margin-top:14px">
+          <a target="_blank" href="https://qcode.kdca.go.kr/">韓國 Q-CODE 申報官網 ↗</a>
+          <a target="_blank" href="https://map.naver.com/">Naver Map 地圖確認 ↗</a>
+        </div>
+      </div>
+
+      <!-- 可打勾確認清單 -->
+      <div class="prep-box">
+        <h3>✅ 行前必備打勾清單 (自動儲存)</h3>
+        <ul class="check-list" id="prepChecklist">
+          <li class="check-item"><label><input type="checkbox" data-key="p1"> <span>護照正本（效期 6 個月以上）</span></label></li>
+          <li class="check-item"><label><input type="checkbox" data-key="p2"> <span>WOWPASS / T-money 交通卡</span></label></li>
+          <li class="check-item"><label><input type="checkbox" data-key="p3"> <span>韓國 eSIM / 實體網卡設定確認</span></label></li>
+          <li class="check-item"><label><input type="checkbox" data-key="p4"> <span>海外刷卡高回饋信用卡 / 備用韓元現金</span></label></li>
+          <li class="check-item"><label><input type="checkbox" data-key="p5"> <span>韓規轉接頭（圓頭 4.8mm）+ 行動電源</span></label></li>
+          <li class="check-item"><label><input type="checkbox" data-key="p6"> <span>發熱衣、羊毛保暖襪、防風防水手套</span></label></li>
+          <li class="check-item"><label><input type="checkbox" data-key="p7"> <span>毛帽、圍巾、耳罩（首爾零下抗寒必備）</span></label></li>
+          <li class="check-item"><label><input type="checkbox" data-key="p8"> <span>保濕乳霜、高保濕護唇膏（韓國冬天極乾）</span></label></li>
+          <li class="check-item"><label><input type="checkbox" data-key="p9"> <span>常用常備藥（腸胃藥、止痛退燒、感冒藥）</span></label></li>
+        </ul>
+      </div>
+    </div>
+    <div class="note"><strong>填寫秘訣：</strong>在飛機上空服員發放的入國申告書（白色卡片）上，住宿地點需填寫完整英文飯店名與地址，建議可直接將上方資訊截圖存入手機相簿備用！</div>
+  </section>
+
+  <!-- TAB 1: DAY 01 -->
+  <section class="day-panel" id="day1" role="tabpanel" aria-labelledby="tab1">
     <div class="day-head">
       <div><div class="day-no">DAY 01 · TUE · 12/29</div><h2>抵達首爾</h2><p>下班後一起出發啦！！</p></div>
-      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="飛機與行李箱手繪插畫">
-        <path class="doodle" d="M20 115q30-10 60 0t60 0t60 0"/>
-        <g transform="translate(38 35) rotate(-8)"><path class="doodle fill-blue" d="M0 34l50-9 25-24q7-4 8 4L72 28l38 9q8 4 0 8l-43-1-19 23q-6 5-8-2l9-22-49-2q-8-2 0-7z"/></g>
-        <rect x="145" y="76" width="43" height="48" rx="7" class="doodle fill-yellow"/>
-        <path class="doodle" d="M156 76v-9q0-8 10-8t10 8v9 M156 91h20 M156 101h20"/>
-        <path class="doodle" d="M23 28q8-10 16 0q8-10 16 0 M180 35l4 7 8 2-8 3-4 7-3-7-8-3 8-2z"/>
+      <!-- 笑笑羊推著行李箱出發 -->
+      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="笑笑羊推著行李箱去旅行">
+        <use href="#shaun-base" transform="translate(65 52) scale(0.85)"/>
+        <!-- 行李箱 -->
+        <rect x="110" y="58" width="45" height="58" rx="8" class="sheep-fleece" fill="#f7efc9"/>
+        <line x1="122" y1="58" x2="122" y2="44" stroke="#292825" stroke-width="3"/>
+        <line x1="142" y1="58" x2="142" y2="44" stroke="#292825" stroke-width="3"/>
+        <line x1="118" y1="44" x2="146" y2="44" stroke="#292825" stroke-width="3"/>
+        <line x1="120" y1="74" x2="145" y2="74" stroke="#292825" stroke-width="2"/>
+        <line x1="120" y1="88" x2="145" y2="88" stroke="#292825" stroke-width="2"/>
+        <circle cx="118" cy="118" r="4" fill="#292825"/><circle cx="147" cy="118" r="4" fill="#292825"/>
+        <!-- 機場廣播訊號裝飾 -->
+        <path class="doodle" d="M175 45 Q188 55 175 65 M184 38 Q202 55 184 72"/>
       </svg>
     </div>
     <div class="cards">
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle" d="M22 110q45-15 90 0t120 0"/><g transform="translate(60 30) rotate(-8)"><path class="doodle fill-blue" d="M0 34l50-9 25-24q7-4 8 4L72 28l38 9q8 4 0 8l-43-1-19 23q-6 5-8-2l9-22-49-2q-8-2 0-7z"/></g><path class="doodle" d="M190 25q8-10 16 0q8-10 16 0"/></svg></div><div class="card-body"><div class="time">18:30</div><h3>桃園機場集合</h3><p>辦理報到、行李托運，確認護照與登機資料，準備搭乘晚班飛機。</p><div class="links"><a target="_blank" href="https://www.taoyuan-airport.com/">桃園機場官網 ↗</a></div></div></article>
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-yellow" d="M75 35q55-25 110 0v75q-55 25-110 0z"/><path class="doodle" d="M95 55h70 M95 72h70 M95 89h45"/><path class="doodle" d="M40 30l5 9 10 2-10 4-5 9-4-9-10-4 10-2z M210 95l4 7 8 2-8 3-4 7-3-7-8-3 8-2z"/></svg></div><div class="card-body"><div class="time">20:00</div><h3>桃園起飛</h3><p>機上沒有餐點，記得先吃晚餐再出發。</p><div class="links"><a target="_blank" href="https://www.airport.kr/ap/en/index.do">仁川機場資訊 ↗</a></div></div></article>
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-blue" d="M32 105q28-48 58 0q28-48 58 0q28-48 58 0z"/><path class="doodle" d="M45 105h150 M105 36q10-14 20 0q10-14 20 0 M125 18v-8"/></svg></div><div class="card-body"><div class="time">23:30</div><h3>抵達首爾</h3><p>預計23:30抵達，完成入境、領取行李後，前往機場接送集合點。</p><div class="links"><a target="_blank" href="https://www.airport.kr/ap/en/index.do">機場交通資訊 ↗</a></div></div></article>
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><rect x="78" y="45" width="105" height="70" rx="9" class="doodle fill-yellow"/><path class="doodle" d="M95 45v-13q0-12 15-12t15 12v13 M100 78q18-22 36 0q18-22 36 0"/><path class="doodle" d="M40 30q8-10 16 0q8-10 16 0"/></svg></div><div class="card-body"><div class="time">約 00:30–01:30</div><h3>機場接送・入住</h3><p>車程約45分鐘，抵達住宿後簡單吃宵夜、整理行李，早點休息。</p><div class="links"><a target="_blank" href="https://map.naver.com/">住宿周邊地圖 ↗</a></div></div></article>
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 笑笑羊在機場手拿護照 -->
+            <use href="#shaun-base" transform="translate(100 48) scale(0.8)"/>
+            <rect x="125" y="45" width="28" height="38" rx="3" fill="#cbd6cb" stroke="#292825" stroke-width="2.2"/>
+            <line x1="130" y1="56" x2="148" y2="56" stroke="#292825" stroke-width="1.8"/>
+            <path class="doodle" d="M175 35 L220 22 L205 50 Z" fill="#dce8e9"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">18:30</div>
+          <h3>桃園機場集合</h3>
+          <p>辦理報到、行李托運，確認護照與登機資料，準備搭乘晚班飛機。</p>
+          <div class="links"><a target="_blank" href="https://www.taoyuan-airport.com/">桃園機場官網 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 飛機舷窗裡的笑笑羊 -->
+            <ellipse cx="130" cy="72" rx="42" ry="54" fill="#fffefa" stroke="#292825" stroke-width="3"/>
+            <ellipse cx="130" cy="72" rx="36" ry="48" fill="#dce8e9"/>
+            <use href="#shaun-base" transform="translate(130 65) scale(0.65)"/>
+            <path class="doodle" d="M30 40q15-10 30 0 M200 110q15-10 30 0"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">20:00</div>
+          <h3>桃園起飛</h3>
+          <p>機上沒有餐點，記得先吃晚餐再出發。</p>
+          <div class="links"><a target="_blank" href="https://www.airport.kr/ap/en/index.do">仁川機場資訊 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 笑笑羊踏入冷冽首爾深夜看指示牌 -->
+            <use href="#shaun-base" transform="translate(85 50) scale(0.78)"/>
+            <rect x="135" y="32" width="75" height="38" rx="6" fill="#f5edc9" stroke="#292825" stroke-width="2.5"/>
+            <text x="142" y="56" font-size="12" font-weight="bold" fill="#292825">입국 Arrival</text>
+            <line x1="172" y1="70" x2="172" y2="120" stroke="#292825" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">23:30</div>
+          <h3>抵達首爾</h3>
+          <p>預計23:30抵達，完成入境、領取行李後，前往機場接送集合點。</p>
+          <div class="links"><a target="_blank" href="https://www.airport.kr/ap/en/index.do">機場交通資訊 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 笑笑羊戴睡帽準備睡覺 -->
+            <use href="#shaun-base" transform="translate(130 54) scale(0.8)"/>
+            <path d="M120 20 Q130 0 160 12 L145 28 Z" fill="#e99580" stroke="#292825" stroke-width="2"/>
+            <circle cx="162" cy="12" r="4.5" fill="#fffefa" stroke="#292825" stroke-width="1.5"/>
+            <path class="doodle" d="M165 45 Q175 35 185 45 M180 30 Q190 20 200 30" stroke="#b0aba0"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">約 00:30–01:30</div>
+          <h3>機場接送・入住</h3>
+          <p>車程約45分鐘，抵達住宿後簡單吃宵夜、整理行李，早點休息。</p>
+          <div class="links"><a target="_blank" href="https://map.naver.com/">住宿周邊地圖 ↗</a></div>
+        </div>
+      </article>
     </div>
     <div class="note"><strong>小提醒：</strong>深夜抵達，且明日要很早起，建議速速整理完趕快休息!</div>
   </section>
 
+  <!-- TAB 2: DAY 02 -->
   <section class="day-panel" id="day2" role="tabpanel" aria-labelledby="tab2">
     <div class="day-head">
       <div><div class="day-no">DAY 02 · WED · 12/30</div><h2>滑雪一日遊</h2><p>滑雪、推大雪球、發雪球交朋友⛄️</p></div>
-      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="滑雪人物手繪插畫"><path class="doodle fill-blue" d="M10 125L75 40l48 85z M90 125l55-72 65 72z"/><path class="doodle" d="M60 57l15-17 15 20 M130 75l15-22 20 25"/><circle cx="108" cy="45" r="13" class="doodle fill-yellow"/><path class="doodle fill-coral" d="M95 60q15-10 28 0l12 35-44 0z"/><path class="doodle" d="M105 95l-20 22 M125 95l22 19 M97 70l-25 12 M130 70l22-10 M65 126l90 9 M75 137l90-9"/></svg>
+      <!-- 笑笑羊踩雙板滑雪 -->
+      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="笑笑羊滑雪姿勢">
+        <path class="doodle fill-blue" d="M10 135 L80 50 L140 135 Z"/>
+        <!-- 笑笑羊傾斜滑雪姿態 -->
+        <g transform="translate(115 52) rotate(15) scale(0.85)">
+          <use href="#shaun-base"/>
+          <!-- 滑雪雙板 -->
+          <path class="doodle" d="M-40 85 Q0 86 45 75 M-35 96 Q5 97 50 86" stroke="#e99580" stroke-width="4"/>
+          <!-- 雪杖 -->
+          <line x1="-28" y1="30" x2="-35" y2="82" stroke="#292825" stroke-width="2.5"/>
+          <line x1="28" y1="30" x2="38" y2="80" stroke="#292825" stroke-width="2.5"/>
+        </g>
+      </svg>
     </div>
     <div class="cards">
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-blue" d="M20 120L95 28l70 92z M110 120l55-70 75 70z"/><path class="doodle" d="M70 58l25-30 25 33 M140 82l25-32 25 35"/><path class="doodle" d="M25 28q8-10 16 0q8-10 16 0"/></svg></div><div class="card-body"><div class="time">07:00</div><h3>弘大集合・出發</h3><p>從弘大出發前往滑雪場，車程約2H，可在車上補眠。</p><div class="links"><a target="_blank" href="https://map.naver.com/">弘大集合點地圖 ↗</a></div></div></article>
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-sage" d="M40 110q25-65 50 0q25-65 50 0q25-65 50 0z"/><circle cx="130" cy="42" r="18" class="doodle fill-yellow"/><path class="doodle" d="M110 40q20-28 40 0 M115 57h30 M115 110h30"/></svg></div><div class="card-body"><div class="time">上午</div><h3>抵達滑雪場・裝備租借</h3><p>ㄒㄧㄠ🎿。</p><div class="links"><a target="_blank" href="14 1290 Seo-myeon, 八峰裡 Hongcheon-gun, Gangwon-do, 南韓">滑雪場 ↗</a></div></div></article>
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle" d="M40 105q40-18 80 0t100 0"/><rect x="90" y="35" width="80" height="75" rx="10" class="doodle fill-yellow"/><path class="doodle" d="M108 35v-12h44v12 M110 65h40 M110 82h28"/></svg></div><div class="card-body"><div class="time">約20:30</div><h3>回到弘大</h3><p>弘大晚上很熱鬧，可以挑自己喜歡的吃。</p><div class="links"><a target="_blank" href="https://map.naver.com/">弘大晚餐地圖 ↗</a></div></div></article>
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 笑笑羊搭乘接駁車出發 -->
+            <rect x="45" y="42" width="170" height="72" rx="14" fill="#f7efc9" stroke="#292825" stroke-width="3"/>
+            <circle cx="85" cy="114" r="14" class="sheep-skin"/><circle cx="85" cy="114" r="5" fill="#fffefa"/>
+            <circle cx="175" cy="114" r="14" class="sheep-skin"/><circle cx="175" cy="114" r="5" fill="#fffefa"/>
+            <rect x="65" y="52" width="38" height="28" rx="4" fill="#dce8e9" stroke="#292825" stroke-width="2"/>
+            <use href="#shaun-base" transform="translate(84 62) scale(0.4)"/>
+            <rect x="115" y="52" width="40" height="28" rx="4" fill="#dce8e9" stroke="#292825" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">07:00</div>
+          <h3>弘大集合・出發</h3>
+          <p>從弘大出發前往滑雪場，車程約2H，可在車上補眠。</p>
+          <div class="links"><a target="_blank" href="https://map.naver.com/">弘大集合點地圖 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 羊 + 滑雪板與護目鏡 -->
+            <use href="#shaun-base" transform="translate(130 52) scale(0.85)"/>
+            <!-- 護目鏡 -->
+            <path d="M118 30 Q130 24 142 30 Q146 38 142 42 Q130 36 118 42 Z" fill="#e99580" stroke="#292825" stroke-width="2"/>
+            <!-- 扛在肩上的滑雪板 -->
+            <line x1="75" y1="120" x2="185" y2="25" stroke="#cbd6cb" stroke-width="7" stroke-linecap="round"/>
+            <line x1="75" y1="120" x2="185" y2="25" stroke="#292825" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">上午</div>
+          <h3>抵達滑雪場・裝備租借</h3>
+          <p>換穿雪衣雪褲雪鞋，挑選適合自己的雙板或單板，準備上場！🎿</p>
+          <div class="links"><a target="_blank" href="https://map.naver.com/">滑雪場位置 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 笑笑羊大口吃熱呼呼拉麵 (羊+吃拉麵) -->
+            <use href="#shaun-base" transform="translate(130 48) scale(0.8)"/>
+            <!-- 拉麵大碗 -->
+            <path d="M98 90 C98 122 162 122 162 90 Z" fill="#e99580" stroke="#292825" stroke-width="2.8"/>
+            <line x1="94" y1="90" x2="166" y2="90" stroke="#292825" stroke-width="2.8"/>
+            <!-- 筷子與騰騰熱氣 -->
+            <line x1="120" y1="94" x2="160" y2="65" stroke="#f7efc9" stroke-width="3.5" stroke-linecap="round"/>
+            <path class="doodle" d="M125 78 Q120 68 126 58 M135 80 Q130 70 136 60" stroke="#d0cbc0" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">約20:30</div>
+          <h3>回到弘大</h3>
+          <p>弘大晚上很熱鬧，運動完最適合吃熱呼呼的部隊鍋或拉麵。</p>
+          <div class="links"><a target="_blank" href="https://map.naver.com/">弘大晚餐地圖 ↗</a></div>
+        </div>
+      </article>
     </div>
     <div class="note"><strong>裝備提醒：</strong>建議準備發熱衣、保暖襪、防水手套、脖圍及護唇膏。滑雪場、接駁與套裝內容請以實際預訂資訊為準。</div>
   </section>
 
+  <!-- TAB 3: DAY 03 -->
   <section class="day-panel" id="day3" role="tabpanel" aria-labelledby="tab3">
     <div class="day-head">
       <div><div class="day-no">DAY 03 · THU · 12/31</div><h2>景福宮・跨年夜</h2><p>要尬到晚上，睡飽再出發</p></div>
-      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="韓屋與跨年星星插畫"><path class="doodle fill-yellow" d="M42 83L110 25l68 58v48H42z"/><path class="doodle" d="M30 83l80-68 80 68 M60 88h100 M75 88v43 M145 88v43 M95 104h30v27H95z"/><path class="doodle" d="M25 30l5 9 10 2-10 4-5 9-4-9-10-4 10-2z M185 34l4 8 9 2-9 4-4 8-3-8-8-4 8-2z"/></svg>
+      <!-- 笑笑羊穿韓服戴傳統笠帽 -->
+      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="穿韓服戴黑笠的笑笑羊">
+        <use href="#shaun-base" transform="translate(110 58) scale(0.85)"/>
+        <!-- 黑色朝鮮笠帽 -->
+        <ellipse cx="110" cy="24" rx="38" ry="5" fill="#242320" stroke="#292825" stroke-width="2"/>
+        <rect x="98" y="8" width="24" height="16" rx="2" fill="#242320" stroke="#292825" stroke-width="2"/>
+        <!-- 彩色韓服綢緞 -->
+        <path d="M85 82 Q110 92 135 82 L140 105 Q110 114 80 105 Z" fill="#cbd6cb" stroke="#292825" stroke-width="2.5"/>
+      </svg>
     </div>
     <div class="cards">
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-yellow" d="M42 83L110 25l68 58v48H42z"/><path class="doodle" d="M30 83l80-68 80 68 M60 88h100 M75 88v43 M145 88v43 M95 104h30v27H95z"/></svg></div><div class="card-body"><div class="time">睡飽後・約 11:00</div><h3>弘大早午餐</h3><p>前一晚好好休息，睡醒後在弘大找間喜歡的咖啡廳或早午餐店，慢慢開始今天的行程。</p><div class="links"><a target="_blank" href="61 Donggyo-ro 27-gil, Mapo-gu, Seoul, 南韓">弘大早午餐 ↗</a></div></div></article>
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-coral" d="M45 110V65l65-43 65 43v45z"/><path class="doodle" d="M30 66l80-54 80 54 M65 72h90 M80 72v38 M140 72v38 M95 87h30v23H95z"/><path class="doodle" d="M25 30q8-10 16 0q8-10 16 0"/></svg></div><div class="card-body"><div class="time">下午・約 13:00</div><h3>景福宮</h3><p>超大皇宮，大概可逛3H，有興趣的人可以去穿韓服好拍照。</p><div class="links"><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Gyeongbokgung+Palace">Google Maps ↗</a><a target="_blank" href="https://www.royalpalace.go.kr/">宮殿官方資訊 ↗</a></div></div></article>
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-sage" d="M35 88l95-58 95 58v42H35z"/><path class="doodle" d="M25 88l105-67 105 67 M55 93h150 M70 93v37 M190 93v37 M105 105h50v25h-50z"/><path class="doodle" d="M45 42q8-10 16 0q8-10 16 0"/></svg></div><div class="card-body"><div class="time">下午・約 15:00</div><h3>北村韓屋村</h3><p>漫步傳統韓屋巷弄，欣賞屋瓦與坡道景色。這裡是住宅區，請留意訪客開放時間並降低音量。</p><div class="links"><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Bukchon+Hanok+Village">韓屋村infor ↗</a><a target="_blank" href="167 Anguk-dong, Jongno District, Seoul, 南韓">Artist Backery ↗</a></div></div></article>
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-yellow" d="M75 110q-20-35 10-55q-5-30 25-35q30 5 25 35q30 20 10 55z"/><path class="doodle" d="M105 70q20-18 40 0 M112 88h26 M110 110h30"/><path class="doodle" d="M35 28l5 9 10 2-10 4-5 9-4-9-10-4 10-2z M190 35l5 9 10 2-10 4-5 9-4-9-10-4 10-2z"/></svg></div><div class="card-body"><div class="time">晚上・跨年倒數</div><h3>梨泰院酒吧 Party</h3><p>先吃飽再去找間酒吧等跨（艷）年（遇）。</p><div class="links"><a target="_blank" href="南韓 Seoul, Yongsan District, Itaewon-dong, 112 6번지 1층">晚餐吃燒烤 ↗</a><a target="_blank" href="https://map.naver.com/p/search/이태원%20클럽">梨泰院派對搜尋 ↗</a></div></div></article>
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 羊 + 早午餐吐司與咖啡 -->
+            <use href="#shaun-base" transform="translate(95 50) scale(0.78)"/>
+            <rect x="135" y="74" width="38" height="38" rx="6" fill="#f7efc9" stroke="#292825" stroke-width="2.5"/>
+            <!-- 咖啡杯 -->
+            <rect x="180" y="82" width="26" height="30" rx="3" fill="#cbd6cb" stroke="#292825" stroke-width="2.5"/>
+            <path class="doodle" d="M206 88 Q216 96 206 104"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">睡飽後・約 11:00</div>
+          <h3>弘大早午餐</h3>
+          <p>前一晚好好休息，睡醒後在弘大找間喜歡的咖啡廳或早午餐店，慢慢開始今天的行程。</p>
+          <div class="links"><a target="_blank" href="https://map.naver.com/">弘大早午餐 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 羊在宮殿瓦簷下 -->
+            <path class="doodle fill-coral" d="M30 45 Q130 15 230 45 L215 58 Q130 35 45 58 Z"/>
+            <use href="#shaun-base" transform="translate(130 65) scale(0.75)"/>
+            <ellipse cx="130" cy="35" rx="32" ry="4" fill="#242320"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">下午・約 13:00</div>
+          <h3>景福宮</h3>
+          <p>超大皇宮，大概可逛3H，有興趣的人可以去穿韓服好拍照。</p>
+          <div class="links"><a target="_blank" href="https://www.royalpalace.go.kr/">宮殿官方資訊 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 笑笑羊與傳統韓屋木窗瓦頂 -->
+            <rect x="55" y="45" width="65" height="75" fill="#f5edc9" stroke="#292825" stroke-width="2.5"/>
+            <line x1="87" y1="45" x2="87" y2="120" stroke="#292825" stroke-width="2"/>
+            <line x1="55" y1="82" x2="120" y2="82" stroke="#292825" stroke-width="2"/>
+            <use href="#shaun-base" transform="translate(170 58) scale(0.78)"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">下午・約 15:00</div>
+          <h3>北村韓屋村</h3>
+          <p>漫步傳統韓屋巷弄，欣賞屋瓦與坡道景色。這裡是住宅區，請留意訪客開放時間並降低音量。</p>
+          <div class="links"><a target="_blank" href="https://map.naver.com/">北村導覽 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 笑笑羊在酒吧倒數跨年乾杯 -->
+            <use href="#shaun-base" transform="translate(100 50) scale(0.8)"/>
+            <!-- 乾杯調酒與氣泡 -->
+            <path d="M145 68 L165 96 L145 96 Z" fill="#dce8e9" stroke="#292825" stroke-width="2"/>
+            <line x1="155" y1="96" x2="155" y2="114" stroke="#292825" stroke-width="2.5"/>
+            <path d="M185 68 L165 96 L185 96 Z" fill="#f7efc9" stroke="#292825" stroke-width="2"/>
+            <line x1="175" y1="96" x2="175" y2="114" stroke="#292825" stroke-width="2.5"/>
+            <!-- 跨年小煙火 -->
+            <path class="doodle" d="M165 42 L165 28 M155 35 L144 26 M175 35 L186 26" stroke="#e99580"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">晚上・跨年倒數</div>
+          <h3>梨泰院酒吧 Party</h3>
+          <p>先吃飽再去找間酒吧等跨（艷）年（遇）。</p>
+          <div class="links"><a target="_blank" href="https://map.naver.com/">梨泰院酒吧搜尋 ↗</a></div>
+        </div>
+      </article>
     </div>
-    <div class="note"><strong>小提醒：</strong>景福宮、北村與梨泰院分別有不同開放及交通條件；跨年夜人潮較多，建議先決定派對地點並確認回住宿的交通方式。</d
+    <div class="note"><strong>小提醒：</strong>景福宮、北村與梨泰院分別有不同開放及交通條件；跨年夜人潮較多，建議先決定派對地點並確認回住宿的交通方式。</div>
   </section>
 
+  <!-- TAB 4: DAY 04 -->
   <section class="day-panel" id="day4" role="tabpanel" aria-labelledby="day4tab">
     <div class="day-head">
       <div><div class="day-no">DAY 04 · FRI · 01/01</div><h2>冰上漫步・明洞</h2><p>戶外滑冰＋明洞逛街</p></div>
-      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="冰刀鞋插畫"><path class="doodle fill-blue" d="M55 30q45 0 65 45l35 25q15 10 0 25H65q-20-5-10-25l15-25z"/><path class="doodle" d="M72 45q35 0 48 32 M65 100h92 M55 125q65 15 115-5 M80 55l-8 10 M96 61l-8 10 M112 70l-8 10"/><path class="doodle" d="M30 30l5 8 9 2-9 4-5 8-3-8-8-4 8-2z M185 30l5 8 9 2-9 4-5 8-3-8-8-4 8-2z"/></svg>
+      <!-- 笑笑羊穿冰刀鞋溜冰 -->
+      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="笑笑羊穿冰刀鞋滑冰">
+        <use href="#shaun-base" transform="translate(110 46) scale(0.85)"/>
+        <!-- 冰刀鞋與銀色冰刀 -->
+        <line x1="85" y1="126" x2="115" y2="126" stroke="#292825" stroke-width="3"/>
+        <line x1="115" y1="126" x2="145" y2="126" stroke="#292825" stroke-width="3"/>
+        <path class="doodle" d="M70 132 Q120 126 170 134" stroke="#d0e2e5" stroke-width="3"/>
+      </svg>
     </div>
     <div class="cards">
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle" d="M45 115h170 M70 105q10-50 55-50t55 50"/><circle cx="125" cy="43" r="13" class="doodle fill-yellow"/><path class="doodle" d="M125 56v35 M125 68l-25 20 M125 68l25 20 M125 91l-20 24 M125 91l20 24"/><path class="doodle" d="M35 25l5 8 9 2-9 4-5 8-3-8-8-4 8-2z"/></svg></div><div class="card-body"><div class="time">上午</div><h3>早餐</h3><p>吃飽再出發</p><div class="links"><a target="_blank" href="15 Hongik-ro, Mapo-gu, Seoul, 南韓">EGG DROP ↗</a></div></div></article>
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-blue" d="M65 28q35-15 70 0v75q-35 15-70 0z"/><path class="doodle" d="M90 28v-10 M110 28v-10 M78 60h45 M78 76h45 M45 120h160"/><path class="doodle" d="M155 45q15-15 30 0l-5 25q-10 15-20 0z M150 70l-10 25 M180 70l10 25"/></svg></div><div class="card-body"><div class="time">約 11:00–12:00</div><h3>首爾市政廳戶外溜冰場</h3><p>體驗冬季限定戶外溜冰場。每人每小時1,000韓元，含冰鞋、帽子及護具；前一週可先預約場次。</p><div class="links"><a target="_blank" href="https://www.seoul.go.kr/">首爾市政府 ↗</a><a target="_blank" href="https://map.naver.com/p/search/서울광장%20스케이트장">溜冰場地圖 ↗</a></div></div></article>
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-coral" d="M60 45h140v80H60z"/><path class="doodle" d="M60 45l70-25 70 25 M90 45v80 M130 45v80 M170 45v80"/><path class="doodle" d="M80 65h20 M120 65h20 M160 65h20"/></svg></div><div class="card-body"><div class="time">中午</div><h3>明洞午餐</h3><p>前往明洞商圈吃午餐，可以選擇韓式料理、刀削麵、餃子或街邊小吃。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/명동%20맛집">明洞美食搜尋 ↗</a><a target="_blank" href="https://map.naver.com/p/search/명동%20칼국수">刀削麵搜尋 ↗</a></div></div></article>
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-yellow" d="M65 25h130v95H65z"/><path class="doodle" d="M80 40h100 M80 55h100 M80 70h65"/><path class="doodle" d="M100 120v12 M160 120v12 M88 132h85"/><circle cx="130" cy="92" r="13" class="doodle fill-coral"/></svg></div><div class="card-body"><div class="time">17:00 場</div><h3>明洞亂打秀 NANTA</h3><p>欣賞以廚房道具、節奏與喜劇表演為主的非語言演出，不懂韓文也能享受。</p><div class="links"><a target="_blank" href="https://www.nanta.co.kr/">NANTA 官方網站 ↗</a><a target="_blank" href="https://map.naver.com/p/search/명동%20난타극장">劇場地圖 ↗</a></div></div></article>
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-sage" d="M70 45h120v85H70z"/><path class="doodle" d="M90 45v-15h80v15 M95 70h70 M95 90h70 M95 110h45"/><path class="doodle" d="M40 35l5 8 9 2-9 4-5 8-3-8-8-4 8-2z"/></svg></div><div class="card-body"><div class="time">演出後・晚上</div><h3>明洞逛街＋晚餐</h3><p>逛美妝、服飾與伴手禮店，晚餐可安排韓式烤肉或熱呼呼的鍋物。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/명동%20쇼핑">明洞購物地圖 ↗</a><a target="_blank" href="https://map.naver.com/p/search/명동%20맛집">明洞晚餐搜尋 ↗</a></div></div></article>
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 羊 + 拿三明治早餐 -->
+            <use href="#shaun-base" transform="translate(100 48) scale(0.8)"/>
+            <path d="M135 65 L170 65 L152 98 Z" fill="#f7efc9" stroke="#292825" stroke-width="2.5"/>
+            <rect x="140" y="75" width="22" height="6" fill="#e99580"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">上午</div>
+          <h3>早餐</h3>
+          <p>吃飽再出發，推薦香酥的厚蛋三明治。</p>
+          <div class="links"><a target="_blank" href="https://map.naver.com/">弘大早餐推薦 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 羊在首爾廣場溜冰場 -->
+            <ellipse cx="130" cy="115" rx="100" ry="20" fill="#dce8e9" stroke="#292825" stroke-width="2"/>
+            <use href="#shaun-base" transform="translate(130 52) scale(0.78)"/>
+            <line x1="110" y1="118" x2="150" y2="118" stroke="#292825" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">約 11:00–12:00</div>
+          <h3>首爾市政廳戶外溜冰場</h3>
+          <p>體驗冬季限定戶外溜冰場。每人每小時1,000韓元，含冰鞋、帽子及護具；前一週可先預約場次。</p>
+          <div class="links"><a target="_blank" href="https://www.seoul.go.kr/">首爾市政府 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 羊大口吃明洞餃子與刀削麵 -->
+            <use href="#shaun-base" transform="translate(100 48) scale(0.8)"/>
+            <path d="M136 78 Q158 55 178 78 Z" fill="#faf7ee" stroke="#292825" stroke-width="2.5"/>
+            <circle cx="157" cy="74" r="2" fill="#292825"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">中午</div>
+          <h3>明洞午餐</h3>
+          <p>前往明洞商圈吃午餐，可以選擇韓式料理、刀削麵、餃子或街邊小吃。</p>
+          <div class="links"><a target="_blank" href="https://map.naver.com/">明洞美食搜尋 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 羊敲著平底鍋看亂打秀 (羊+NANTA廚具) -->
+            <use href="#shaun-base" transform="translate(100 48) scale(0.8)"/>
+            <!-- 廚師帽 -->
+            <path d="M92 18 Q100 2 108 18 Z" fill="#faf7ee" stroke="#292825" stroke-width="2"/>
+            <!-- 平底鍋與打擊手杖 -->
+            <ellipse cx="155" cy="88" rx="22" ry="14" fill="#cbd6cb" stroke="#292825" stroke-width="2.5"/>
+            <line x1="175" y1="88" x2="200" y2="88" stroke="#292825" stroke-width="4" stroke-linecap="round"/>
+            <line x1="120" y1="85" x2="145" y2="72" stroke="#292825" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">17:00 場</div>
+          <h3>明洞亂打秀 NANTA</h3>
+          <p>欣賞以廚房道具、節奏與喜劇表演為主的非語言演出，不懂韓文也能享受。</p>
+          <div class="links"><a target="_blank" href="https://www.nanta.co.kr/">NANTA 官方網站 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 羊手提化妝品購物袋 -->
+            <use href="#shaun-base" transform="translate(100 50) scale(0.8)"/>
+            <rect x="135" y="65" width="40" height="46" rx="5" fill="#f7efc9" stroke="#292825" stroke-width="2.5"/>
+            <path class="doodle" d="M146 65 Q155 50 164 65"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">演出後・晚上</div>
+          <h3>明洞逛街＋晚餐</h3>
+          <p>逛美妝、服飾與伴手禮店，晚餐可安排韓式烤肉或熱呼呼的鍋物。</p>
+          <div class="links"><a target="_blank" href="https://map.naver.com/">明洞購物地圖 ↗</a></div>
+        </div>
+      </article>
     </div>
     <div class="note"><strong>隨身準備：</strong>自備保暖襪與手套。溜冰場票價、預約及裝備供應請以當季官方公告為準；17:00場NANTA請預先確認票券。</div>
   </section>
 
+  <!-- TAB 5: DAY 05 -->
   <section class="day-panel" id="day5" role="tabpanel" aria-labelledby="tab5">
     <div class="day-head">
       <div><div class="day-no">DAY 05 · SAT · 01/02</div><h2>聖水・漢江・星空<br>Seoul Slow Day</h2><p>潮流選物、雪橇和城市地標一次收集。</p></div>
-      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="購物袋與雪橇插畫"><path class="doodle fill-yellow" d="M35 55h65l-8 75H43z"/><path class="doodle" d="M50 55q0-28 18-28t18 28"/><path class="doodle fill-blue" d="M125 100q25-45 50 0l20 20h-90z"/><path class="doodle" d="M100 125q45 15 100 0 M140 70l8-10 8 10 M165 55l5-8 5 8"/></svg>
+      <!-- 笑笑羊提著潮流選物購物袋與相機 -->
+      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="笑笑羊提著文青袋逛聖水">
+        <use href="#shaun-base" transform="translate(85 52) scale(0.85)"/>
+        <!-- 聖水文青紙袋 -->
+        <rect x="122" y="62" width="42" height="52" rx="4" fill="#cbd6cb" stroke="#292825" stroke-width="2.5"/>
+        <path class="doodle" d="M133 62 Q143 46 153 62"/>
+        <text x="133" y="92" font-size="11" font-weight="900" fill="#292825">SEONG</text>
+      </svg>
     </div>
     <div class="cards">
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-yellow" d="M55 50h70l-8 75H63z"/><path class="doodle" d="M70 50q0-25 20-25t20 25"/><path class="doodle fill-sage" d="M145 65h65v60h-65z"/><path class="doodle" d="M160 65q0-20 17-20t17 20 M155 88h45"/></svg></div><div class="card-body"><div class="time">上午・約 10:30</div><h3>聖水洞早午餐</h3><p>先在聖水洞吃早午餐，挑選有質感的咖啡廳，享受慢步調的早晨。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/성수동%20브런치">聖水早午餐搜尋 ↗</a><a target="_blank" href="https://map.naver.com/p/search/성수동%20카페">聖水咖啡廳搜尋 ↗</a></div></div></article>
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-coral" d="M70 45h120v75H70z"/><path class="doodle" d="M90 45v-15h80v15 M95 70h70 M95 90h70"/><path class="doodle" d="M35 35l5 8 9 2-9 4-5 8-3-8-8-4 8-2z"/></svg></div><div class="card-body"><div class="time">上午至中午</div><h3>聖水洞逛街・選物</h3><p>探索韓國潮牌、可愛家飾、碗盤、生活選物與快閃店，也可以安排Gelato或甜點。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/성수동%20편집샵">選物店搜尋 ↗</a><a target="_blank" href="https://map.naver.com/p/search/성수동%20젤라또">Gelato搜尋 ↗</a></div></div></article>
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-blue" d="M45 100q35-70 70 0q35-70 70 0l20 25H25z"/><path class="doodle" d="M25 127q90 15 210 0 M100 60l20 20 20-20 M120 80v20"/></svg></div><div class="card-body"><div class="time">下午</div><h3>纛島漢江公園雪橇場</h3><p>體驗漢江公園冬季雪橇場。每人6,000韓元，可玩雪橇、雪板等設施；無需提前預約，13:00-14:00休息，通常開放到17:00，週末可能會加開到20:00。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/뚝섬%20한강공원%20눈썰매장">雪橇場地圖 ↗</a><a target="_blank" href="https://hangang.seoul.go.kr/">漢江公園官方資訊 ↗</a></div></div></article>
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-coral" d="M65 30h130v95H65z"/><path class="doodle" d="M85 50h90 M85 70h90 M85 90h90 M100 30v95 M160 30v95"/><path class="doodle" d="M35 35l5 8 9 2-9 4-5 8-3-8-8-4 8-2z"/></svg></div><div class="card-body"><div class="time">晚上</div><h3>東大門逛街</h3><p>批貨市場，可以逛逛看。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/동대문%20쇼핑">東大門購物地圖 ↗</a><a target="_blank" href="https://www.ddp.or.kr/">DDP官方網站 ↗</a></div></div></article>
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 羊 + 聖水工業風咖啡杯 -->
+            <use href="#shaun-base" transform="translate(100 48) scale(0.8)"/>
+            <rect x="140" y="65" width="34" height="42" rx="5" fill="#f5edc9" stroke="#292825" stroke-width="2.5"/>
+            <line x1="145" y1="80" x2="169" y2="80" stroke="#e99580" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">上午・約 10:30</div>
+          <h3>聖水洞早午餐</h3>
+          <p>先在聖水洞吃早午餐，挑選有質感的咖啡廳，享受慢步調的早晨。</p>
+          <div class="links"><a target="_blank" href="https://map.naver.com/">聖水早午餐搜尋 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 羊拿著潮流墨鏡逛街 -->
+            <use href="#shaun-base" transform="translate(130 50) scale(0.8)"/>
+            <rect x="116" y="27" width="12" height="7" rx="1.5" fill="#292825"/>
+            <rect x="132" y="27" width="12" height="7" rx="1.5" fill="#292825"/>
+            <line x1="128" y1="30" x2="132" y2="30" stroke="#292825" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">上午至中午</div>
+          <h3>聖水洞逛街・選物</h3>
+          <p>探索韓國潮牌、可愛家飾、碗盤、生活選物與快閃店，也可以安排Gelato或甜點。</p>
+          <div class="links"><a target="_blank" href="https://map.naver.com/">選物店搜尋 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 笑笑羊坐紅色雪橇從斜坡滑下 (羊+雪橇) -->
+            <path class="doodle" d="M30 45 Q120 85 230 115" stroke="#cbd6cb" stroke-width="3"/>
+            <!-- 紅色雪橇板 -->
+            <path d="M100 85 Q135 100 170 102 L178 95 L115 80 Z" fill="#e99580" stroke="#292825" stroke-width="2.5"/>
+            <use href="#shaun-base" transform="translate(132 46) rotate(10) scale(0.72)"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">下午</div>
+          <h3>纛島漢江公園雪橇場</h3>
+          <p>體驗漢江公園冬季雪橇場。每人6,000韓元，可玩雪橇、雪板等設施；無需提前預約，13:00-14:00休息，通常開放到17:00，週末可能會加開到20:00。</p>
+          <div class="links"><a target="_blank" href="https://hangang.seoul.go.kr/">漢江公園官方資訊 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 笑笑羊與東大門 DDP 太空船建築 -->
+            <path d="M40 95 Q130 50 220 95 Q130 115 40 95 Z" fill="#dce8e9" stroke="#292825" stroke-width="2.5"/>
+            <use href="#shaun-base" transform="translate(130 50) scale(0.7)"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">晚上</div>
+          <h3>東大門逛街</h3>
+          <p>批貨市場與DDP設計廣場，燈光絢麗，可以逛逛看。</p>
+          <div class="links"><a target="_blank" href="https://www.ddp.or.kr/">DDP官方網站 ↗</a></div>
+        </div>
+      </article>
     </div>
     <div class="note"><strong>動線提醒：</strong>聖水洞與纛島漢江公園相對接近；奉恩寺、COEX在江南一帶。王陵可視時間調整，東大門放在最後一站。各冬季設施請出發前再次確認營運日期、時段與票價。</div>
   </section>
 
+  <!-- TAB 6: DAY 06 -->
   <section class="day-panel" id="day6" role="tabpanel" aria-labelledby="tab6">
     <div class="day-head">
       <div><div class="day-no">DAY 06 · SUN · 01/03</div><h2>弘大慢慢逛<br>One Last Stroll</h2><p>留給弘大的最後一天，吃喜歡的、買想買的。</p></div>
-      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="咖啡與購物袋插畫"><path class="doodle fill-yellow" d="M40 55h75v65H40z"/><path class="doodle" d="M55 55q0-25 22-25t22 25 M115 70h20q15 0 10 20t-30 10"/><path class="doodle fill-coral" d="M155 70h45l-6 55h-33z"/><path class="doodle" d="M164 70q0-20 13-20t13 20 M55 80h45"/></svg>
+      <!-- 笑笑羊依依不捨跟首爾說掰掰 -->
+      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="笑笑羊揮手告別首爾">
+        <use href="#shaun-base" transform="translate(100 52) scale(0.85)"/>
+        <!-- 揮動的羊蹄手 -->
+        <path class="doodle" d="M120 45 Q145 28 140 10"/>
+        <ellipse cx="140" cy="10" rx="4.5" ry="3" class="sheep-skin"/>
+        <!-- 回程小飛機 -->
+        <path class="doodle" d="M165 30 L195 24 L185 42 Z" fill="#cbd6cb"/>
+      </svg>
     </div>
     <div class="cards">
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-yellow" d="M65 55h75v65H65z"/><path class="doodle" d="M80 55q0-25 22-25t22 25 M140 72h20q15 0 10 20t-30 10"/></svg></div><div class="card-body"><div class="time">上午</div><h3>弘大早午餐・咖啡廳</h3><p>睡飽後在弘大找間喜歡的咖啡廳，享受最後一個首爾早晨。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/홍대%20브런치">弘大早午餐搜尋 ↗</a></div></div></article>
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-sage" d="M55 45h150v80H55z"/><path class="doodle" d="M80 45v-15h100v15 M80 70h100 M80 90h100 M80 110h60"/></svg></div><div class="card-body"><div class="time">中午至下午</div><h3>弘大商圈購物</h3><p>逛服飾、潮牌、文創小店與美妝店，補齊還沒買到的伴手禮。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/홍대%20쇼핑">弘大購物地圖 ↗</a><a target="_blank" href="https://map.naver.com/p/search/홍대%20올리브영">Olive Young搜尋 ↗</a></div></div></article>
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-blue" d="M55 100q20-50 45 0q25-50 50 0q25-50 50 0z"/><path class="doodle" d="M70 55q10-20 20 0 M145 45q10-20 20 0 M100 120h60"/></svg></div><div class="card-body"><div class="time">彈性安排</div><h3>延南洞散步（備案）</h3><p>如果還有時間，可以走到延南洞逛選物店、咖啡廳與小巷，行程保持彈性。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/연남동">延南洞地圖 ↗</a><a target="_blank" href="https://map.naver.com/p/search/연남동%20카페">延南洞咖啡廳 ↗</a></div></div></article>
-      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-coral" d="M65 45h130v80H65z"/><path class="doodle" d="M85 45v-15h90v15 M85 70h90 M85 90h90"/><path class="doodle" d="M40 25l5 8 9 2-9 4-5 8-3-8-8-4 8-2z"/></svg></div><div class="card-body"><div class="time">依航班時間</div><h3>整理行李・前往機場</h3><p>預留退稅、交通、航空公司報到與安檢時間。依實際航班時間安排離開弘大的時刻。</p><div class="links"><a target="_blank" href="https://www.airport.kr/ap/en/index.do">仁川機場官網 ↗</a><a target="_blank" href="https://www.arex.or.kr/">機場快線 AREX ↗</a></div></div></article>
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 羊 + 弘大咖啡廳 -->
+            <use href="#shaun-base" transform="translate(100 48) scale(0.8)"/>
+            <ellipse cx="150" cy="98" rx="24" ry="8" fill="#f5edc9" stroke="#292825" stroke-width="2"/>
+            <path d="M136 78 C136 94 164 94 164 78 Z" fill="#cbd6cb" stroke="#292825" stroke-width="2.2"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">上午</div>
+          <h3>弘大早午餐・咖啡廳</h3>
+          <p>睡飽後在弘大找間喜歡的咖啡廳，享受最後一個首爾早晨。</p>
+          <div class="links"><a target="_blank" href="https://map.naver.com/">弘大早午餐搜尋 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 羊滿載而歸 Olive Young 戰利品 -->
+            <use href="#shaun-base" transform="translate(90 50) scale(0.8)"/>
+            <rect x="135" y="65" width="48" height="48" rx="5" fill="#cbd6cb" stroke="#292825" stroke-width="2.5"/>
+            <text x="142" y="94" font-size="12" font-weight="900" fill="#292825">OLIVE</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">中午至下午</div>
+          <h3>弘大商圈購物</h3>
+          <p>逛服飾、潮牌、文創小店與美妝店，補齊還沒買到的伴手禮。</p>
+          <div class="links"><a target="_blank" href="https://map.naver.com/">Olive Young搜尋 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 羊在延南洞林蔭道漫步 -->
+            <path class="doodle" d="M50 115 Q130 95 210 115" stroke="#cbd6cb" stroke-width="3"/>
+            <path class="doodle fill-sage" d="M60 100 Q65 60 80 60 Q95 60 100 100 Z"/>
+            <use href="#shaun-base" transform="translate(150 54) scale(0.75)"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">彈性安排</div>
+          <h3>延南洞散步（備案）</h3>
+          <p>如果還有時間，可以走到延南洞逛選物店、咖啡廳與小巷，行程保持彈性。</p>
+          <div class="links"><a target="_blank" href="https://map.naver.com/">延南洞地圖 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <svg viewBox="0 0 260 145">
+            <!-- 羊整理大爆滿行李箱準備去機場 -->
+            <rect x="100" y="70" width="85" height="50" rx="8" fill="#f7efc9" stroke="#292825" stroke-width="2.8"/>
+            <use href="#shaun-base" transform="translate(75 52) scale(0.78)"/>
+            <circle cx="115" cy="120" r="4" fill="#292825"/><circle cx="170" cy="120" r="4" fill="#292825"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="time">依航班時間</div>
+          <h3>整理行李・前往機場</h3>
+          <p>預留退稅、交通、航空公司報到與安檢時間。依實際航班時間安排離開弘大的時刻。</p>
+          <div class="links"><a target="_blank" href="https://www.airport.kr/ap/en/index.do">仁川機場官網 ↗</a><a target="_blank" href="https://www.arex.or.kr/">機場快線 AREX ↗</a></div>
+        </div>
+      </article>
     </div>
     <div class="note"><strong>小提醒：</strong>目前尚未提供回程航班時間，因此最後一天先保留彈性；請依班機時間決定購物截止時間與前往機場方式。</div>
   </section>
 </main>
+
 <footer class="footer wrap">
   <div>✳ MADE FOR A LITTLE WINTER ADVENTURE ✳</div>
   <div>Seoul · Korea · 2026—2027</div>
   <p>營運時間、票價、預約與交通資訊請以各景點及服務官方公告為準。</p>
 </footer>
+
 <script>
+// Tab 切換邏輯
 const tabs=[...document.querySelectorAll('.tab')];
 const panels=[...document.querySelectorAll('.day-panel')];
 function activate(id,moveFocus=false){
@@ -230,6 +863,26 @@ tabs.forEach((tab,index)=>{
   });
 });
 tabs.forEach((tab,i)=>tab.tabIndex=i===0?0:-1);
+
+// 一鍵複製文字到剪貼簿功能（方便手機複製地址）
+function copyText(elementId) {
+  const text = document.getElementById(elementId).innerText;
+  navigator.clipboard.writeText(text).then(()=>{
+    alert("已複製到剪貼簿：\n" + text);
+  }).catch(()=>{
+    prompt("請手動複製地址：", text);
+  });
+}
+
+// 行前攻略：打勾清單自動保存到瀏覽器 LocalStorage
+const checkboxes = document.querySelectorAll('#prepChecklist input[type="checkbox"]');
+checkboxes.forEach(cb => {
+  const saved = localStorage.getItem('seoul_trip_' + cb.dataset.key);
+  if(saved === 'true') cb.checked = true;
+  cb.addEventListener('change', () => {
+    localStorage.setItem('seoul_trip_' + cb.dataset.key, cb.checked);
+  });
+});
 </script>
 </body>
 </html>
