@@ -69,12 +69,16 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 .check-item input[type="checkbox"]:checked + span{text-decoration:line-through;color:var(--muted)}
 
 /* 向量塗鴉與笑笑羊元素共用 */
-.doodle{stroke:#292825;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.doodle{stroke:#292825;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .fill-yellow{fill:#f7efc9}.fill-coral{fill:#e99580}.fill-sage{fill:#cbd6cb}.fill-blue{fill:#dce8e9}.fill-white{fill:#fffefa}
 .sheep-skin{fill:#242320;stroke:#242320;stroke-width:2.5;stroke-linejoin:round}
-.sheep-fleece{fill:#faf7ee;stroke:#292825;stroke-width:3}
+.sheep-fleece{fill:#faf7ee;stroke:#292825;stroke-width:2.8}
 .eye-w{fill:#ffffff;stroke:#292825;stroke-width:1.5}
 .eye-p{fill:#292825}
+
+/* Style A Phosphor Duotone Icon 核心類別 */
+.ico-duo{stroke:#292825;stroke-linecap:round;stroke-linejoin:round}
+.ico-bg-blue{fill:#dce8e9}.ico-bg-yellow{fill:#f7efc9}.ico-bg-coral{fill:#e99580}.ico-bg-sage{fill:#cbd6cb}
 
 .footer{border-top:1px solid #d9d6cc;padding:24px 0 42px;text-align:center;color:var(--muted);font-size:11px}
 
@@ -92,6 +96,112 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 </style>
 </head>
 <body>
+
+<!-- SVG 共用符號定義池 (笑笑羊本體與開源 Duotone 圖標) -->
+<svg style="display:none;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 笑笑羊基礎本體 (嚴格保留黑臉白毛、大眼垂耳特徵) -->
+    <g id="shaun-base">
+      <path class="doodle" d="M-15 42 L-15 78 M15 42 L15 78" stroke-width="3"/>
+      <ellipse cx="-15" cy="80" rx="5" ry="3" class="sheep-skin"/>
+      <ellipse cx="15" cy="80" rx="5" ry="3" class="sheep-skin"/>
+      <ellipse cx="0" cy="30" rx="34" ry="26" class="sheep-fleece"/>
+      <path class="sheep-skin" d="M-10 -25 C-12 -38 12 -38 10 -25 C9 5 -9 5 -10 -25 Z"/>
+      <path class="sheep-skin" d="M-10 -18 Q-28 -12 -32 -3 Q-25 5 -12 -10 Z"/>
+      <path class="sheep-skin" d="M10 -18 Q28 -12 32 -3 Q25 5 12 -10 Z"/>
+      <ellipse cx="0" cy="-30" rx="14" ry="9" class="sheep-fleece"/>
+      <circle cx="-5" cy="-21" r="5" class="eye-w"/><circle cx="-4" cy="-21" r="2.2" class="eye-p"/>
+      <circle cx="5" cy="-21" r="5" class="eye-w"/><circle cx="4" cy="-21" r="2.2" class="eye-p"/>
+    </g>
+
+    <!-- Style A: Phosphor / Lucide Duotone 開源風格圖標集合 -->
+    <!-- 1. 機票/出發 Airplane Icon -->
+    <g id="ico-plane" class="ico-duo">
+      <path d="M4 32 L36 4 L44 12 L30 26 L48 38 L42 42 L26 34 L14 46 L8 44 L16 34 Z" class="ico-bg-blue" stroke-width="2.4"/>
+    </g>
+    <!-- 2. 行李箱 Suitcase Icon -->
+    <g id="ico-luggage" class="ico-duo">
+      <rect x="8" y="14" width="32" height="34" rx="5" class="ico-bg-yellow" stroke-width="2.5"/>
+      <path d="M18 14 V7 C18 5 30 5 30 7 V14" stroke-width="2.4" fill="none"/>
+      <line x1="8" y1="28" x2="40" y2="28" stroke-width="2"/>
+      <circle cx="15" cy="50" r="2.5" class="eye-p"/><circle cx="33" cy="50" r="2.5" class="eye-p"/>
+    </g>
+    <!-- 3. 入境標誌 Signpost Icon -->
+    <g id="ico-entry" class="ico-duo">
+      <rect x="4" y="6" width="40" height="22" rx="4" class="ico-bg-sage" stroke-width="2.4"/>
+      <line x1="24" y1="28" x2="24" y2="48" stroke-width="3"/>
+      <line x1="12" y1="17" x2="36" y2="17" stroke-width="2"/>
+      <polyline points="28,11 36,17 28,23" stroke-width="2" fill="none"/>
+    </g>
+    <!-- 4. 滑雪雙板與雪杖 Ski Icon -->
+    <g id="ico-ski" class="ico-duo">
+      <path d="M6 42 Q28 38 42 12" stroke-width="3" fill="none"/>
+      <path d="M12 48 Q34 44 48 18" stroke-width="3" fill="none"/>
+      <line x1="16" y1="14" x2="24" y2="44" stroke-width="2"/>
+      <line x1="28" y1="12" x2="36" y2="42" stroke-width="2"/>
+      <circle cx="28" cy="8" r="4" class="ico-bg-coral" stroke-width="2"/>
+    </g>
+    <!-- 5. 景福宮宮殿 Court/Palace Icon -->
+    <g id="ico-palace" class="ico-duo">
+      <path d="M2 14 Q24 2 46 14 L42 20 Q24 10 6 20 Z" class="ico-bg-coral" stroke-width="2.4"/>
+      <rect x="6" y="20" width="36" height="5" class="ico-bg-yellow" stroke-width="2"/>
+      <line x1="11" y1="25" x2="11" y2="40" stroke-width="2.5"/>
+      <line x1="19" y1="25" x2="19" y2="40" stroke-width="2"/>
+      <line x1="29" y1="25" x2="29" y2="40" stroke-width="2"/>
+      <line x1="37" y1="25" x2="37" y2="40" stroke-width="2.5"/>
+      <rect x="4" y="40" width="40" height="5" class="ico-bg-sage" stroke-width="2"/>
+    </g>
+    <!-- 6. 韓屋聚落 Village Icon -->
+    <g id="ico-hanok" class="ico-duo">
+      <polygon points="24,4 44,20 4,20" class="ico-bg-yellow" stroke-width="2.4"/>
+      <rect x="8" y="20" width="32" height="24" class="ico-bg-blue" stroke-width="2.4"/>
+      <rect x="18" y="26" width="12" height="18" fill="#fffefa" stroke-width="2"/>
+      <line x1="24" y1="26" x2="24" y2="44" stroke-width="1.8"/>
+    </g>
+    <!-- 7. 酒吧派對調酒 Wine Glass Icon -->
+    <g id="ico-bar" class="ico-duo">
+      <path d="M12 6 H36 L30 26 C28 32 20 32 18 26 Z" class="ico-bg-coral" stroke-width="2.4"/>
+      <line x1="24" y1="31" x2="24" y2="44" stroke-width="2.6"/>
+      <line x1="14" y1="44" x2="34" y2="44" stroke-width="2.6"/>
+      <circle cx="34" cy="8" r="2.5" fill="#f7efc9" stroke="#292825" stroke-width="1.5"/>
+    </g>
+    <!-- 8. 冰刀鞋 Skate Icon -->
+    <g id="ico-skate" class="ico-duo">
+      <path d="M10 8 H24 V24 L36 28 C40 30 38 38 34 38 H10 Z" class="ico-bg-blue" stroke-width="2.4"/>
+      <line x1="6" y1="44" x2="42" y2="44" stroke-width="3"/>
+      <line x1="14" y1="38" x2="14" y2="44" stroke-width="2"/>
+      <line x1="32" y1="38" x2="32" y2="44" stroke-width="2"/>
+    </g>
+    <!-- 9. 咖啡杯 Coffee Icon -->
+    <g id="ico-coffee" class="ico-duo">
+      <path d="M6 14 H36 V30 C36 38 6 38 6 30 Z" class="ico-bg-yellow" stroke-width="2.4"/>
+      <path d="M36 18 H41 C44 18 44 26 41 26 H36" stroke-width="2.4" fill="none"/>
+      <line x1="4" y1="42" x2="38" y2="42" stroke-width="2.5"/>
+      <path d="M14 6 Q12 2 16 -2 M24 6 Q22 2 26 -2" stroke="#292825" stroke-width="2" fill="none"/>
+    </g>
+    <!-- 10. 亂打秀劇場面具 Theater Masks Icon -->
+    <g id="ico-nanta" class="ico-duo">
+      <circle cx="18" cy="20" r="14" class="ico-bg-sage" stroke-width="2.4"/>
+      <path d="M12 16 Q14 14 16 16 M20 16 Q22 14 24 16" stroke-width="2" fill="none"/>
+      <path d="M13 24 Q18 29 23 24" stroke-width="2" fill="none"/>
+      <circle cx="32" cy="28" r="12" class="ico-bg-yellow" stroke-width="2.2"/>
+    </g>
+    <!-- 11. 潮流購物袋 Shopping Bag Icon -->
+    <g id="ico-bag" class="ico-duo">
+      <rect x="8" y="16" width="32" height="30" rx="4" class="ico-bg-coral" stroke-width="2.4"/>
+      <path d="M16 16 C16 8 32 8 32 16" stroke-width="2.5" fill="none"/>
+      <circle cx="24" cy="28" r="4" class="ico-bg-yellow" stroke-width="1.8"/>
+    </g>
+    <!-- 12. 漢江雪橇 Sled Icon -->
+    <g id="ico-sled" class="ico-duo">
+      <path d="M4 36 L36 36 C42 36 44 28 42 24" stroke-width="3" fill="none"/>
+      <rect x="10" y="24" width="24" height="6" rx="2" class="ico-bg-blue" stroke-width="2.2"/>
+      <line x1="14" y1="30" x2="14" y2="36" stroke-width="2.5"/>
+      <line x1="30" y1="30" x2="30" y2="36" stroke-width="2.5"/>
+    </g>
+  </defs>
+</svg>
+
 <header class="hero wrap">
   <div class="kicker">A LITTLE WINTER ADVENTURE · SEOUL, KOREA</div>
   <h1>Seoul Winter Diary</h1>
@@ -100,43 +210,19 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
   <!-- 主頁圖：5 隻特色笑笑羊 (1.抽菸 2.雪球夾 3.拿大雪球 4.毛帽圍巾 5.拿長鞭) -->
   <svg class="hero-art" viewBox="0 0 680 200" role="img" aria-label="5隻特色笑笑羊五人組">
     <path class="doodle" d="M10 182 Q170 174 340 182 T670 179" stroke="#b0aba0"/>
-    <defs>
-      <!-- 笑笑羊基礎身體模板 -->
-      <g id="shaun-base">
-        <!-- 腳 -->
-        <path class="doodle" d="M-15 42 L-15 78 M15 42 L15 78"/>
-        <ellipse cx="-15" cy="80" rx="5" ry="3" class="sheep-skin"/>
-        <ellipse cx="15" cy="80" rx="5" ry="3" class="sheep-skin"/>
-        <!-- 羊毛身體 -->
-        <ellipse cx="0" cy="30" rx="34" ry="26" class="sheep-fleece"/>
-        <!-- 黑色頭部 -->
-        <path class="sheep-skin" d="M-10 -25 C-12 -38 12 -38 10 -25 C9 5 -9 5 -10 -25 Z"/>
-        <!-- 耳朵 -->
-        <path class="sheep-skin" d="M-10 -18 Q-28 -12 -32 -3 Q-25 5 -12 -10 Z"/>
-        <path class="sheep-skin" d="M10 -18 Q28 -12 32 -3 Q25 5 12 -10 Z"/>
-        <!-- 頭頂羊毛球 -->
-        <ellipse cx="0" cy="-30" rx="14" ry="9" class="sheep-fleece"/>
-        <!-- 眼睛 -->
-        <circle cx="-5" cy="-21" r="5" class="eye-w"/><circle cx="-4" cy="-21" r="2.2" class="eye-p"/>
-        <circle cx="5" cy="-21" r="5" class="eye-w"/><circle cx="4" cy="-21" r="2.2" class="eye-p"/>
-      </g>
-    </defs>
 
     <!-- 羊 1：抽菸 (Smoking Shaun) -->
     <g transform="translate(75 88)">
       <use href="#shaun-base"/>
-      <!-- 手拿香菸 -->
       <path class="doodle" d="M-18 25 Q-30 18 -26 0"/>
       <line x1="-26" y1="0" x2="-38" y2="-4" stroke="#f4f4f4" stroke-width="4" stroke-linecap="round"/>
       <circle cx="-38" cy="-4" r="2" fill="#e99580"/>
-      <!-- 裊裊輕煙 -->
       <path class="doodle" d="M-42 -6 Q-48 -14 -42 -22 T-45 -34" stroke="#c0bdb2" stroke-width="2"/>
     </g>
 
     <!-- 羊 2：拿雪球夾 (Snowball Maker Shaun) -->
     <g transform="translate(205 88)">
       <use href="#shaun-base"/>
-      <!-- 手拿黃色小鴨雪球夾 -->
       <path class="doodle" d="M20 28 Q36 26 34 8"/>
       <line x1="34" y1="8" x2="48" y2="-6" stroke="#e99580" stroke-width="3.5" stroke-linecap="round"/>
       <path d="M48 -8 Q58 -16 54 -2 C50 6 42 0 48 -8" fill="#f7efc9" stroke="#292825" stroke-width="2"/>
@@ -145,7 +231,6 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
     <!-- 羊 3：拿大雪球 (Giant Snowball Shaun) -->
     <g transform="translate(340 88)">
       <use href="#shaun-base"/>
-      <!-- 雙手捧雪球 -->
       <path class="doodle" d="M-22 30 Q-15 15 0 16 M22 30 Q15 15 0 16"/>
       <circle cx="0" cy="18" r="14" fill="#ffffff" stroke="#292825" stroke-width="2.8"/>
       <path d="M-4 14 Q0 10 4 14" stroke="#d0e2e5" stroke-width="2" fill="none"/>
@@ -153,11 +238,9 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 
     <!-- 羊 4：戴毛帽與圍巾 (Beanie & Scarf Shaun) -->
     <g transform="translate(475 88)">
-      <!-- 圍巾 -->
       <path d="M-16 -6 C-12 -2 12 -2 16 -6 L18 8 C10 12 -10 12 -18 8 Z" fill="#e99580" stroke="#292825" stroke-width="2.5"/>
       <path d="M6 5 L8 28 L-4 28 L-2 5 Z" fill="#e99580" stroke="#292825" stroke-width="2.5"/>
       <use href="#shaun-base"/>
-      <!-- 俏皮毛帽 -->
       <path d="M-14 -32 Q0 -48 14 -32 Z" fill="#cbd6cb" stroke="#292825" stroke-width="2.5"/>
       <circle cx="0" cy="-48" r="5" fill="#f5edc9" stroke="#292825" stroke-width="2"/>
     </g>
@@ -165,7 +248,6 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
     <!-- 羊 5：拿長鞭 (Whip Shaun) -->
     <g transform="translate(605 88)">
       <use href="#shaun-base"/>
-      <!-- 手持長鞭 -->
       <path class="doodle" d="M20 28 Q34 22 30 2"/>
       <line x1="28" y1="6" x2="33" y2="-4" stroke="#77563d" stroke-width="4.5" stroke-linecap="round"/>
       <path class="doodle" d="M33 -4 Q42 -20 60 -12 T48 16 T68 36" stroke="#292825" stroke-width="2.5"/>
@@ -192,7 +274,7 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
     <button class="tab" role="tab" aria-selected="false" aria-controls="day6" id="tab6" data-day="day6"><b>DAY 06</b><small>01/03 弘大</small></button>
   </nav>
 
-  <!-- TAB 0: 行前攻略 (NEW) -->
+  <!-- TAB 0: 行前攻略 -->
   <section class="day-panel active" id="prep" role="tabpanel" aria-labelledby="tab0">
     <div class="day-head">
       <div>
@@ -200,16 +282,17 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
         <h2>行前攻略與入境資訊</h2>
         <p>確認行前證件、填寫入境卡資訊與隨身行李清單！</p>
       </div>
-      <!-- 插畫：笑笑羊拿著護照與清單 -->
+      <!-- 笑笑羊 + Duotone 護照與打勾清單 Icon -->
       <svg class="day-illustration" viewBox="0 0 220 150" aria-label="笑笑羊檢查清單與護照">
-        <use href="#shaun-base" transform="translate(68 55) scale(0.9)"/>
-        <!-- 綠色護照本 -->
-        <rect x="108" y="55" width="38" height="52" rx="4" fill="#cbd6cb" stroke="#292825" stroke-width="2.5"/>
-        <line x1="116" y1="70" x2="138" y2="70" stroke="#292825" stroke-width="2"/>
-        <line x1="116" y1="80" x2="134" y2="80" stroke="#292825" stroke-width="2"/>
-        <circle cx="127" cy="94" r="4" fill="#f7efc9" stroke="#292825" stroke-width="1.5"/>
-        <!-- 打勾符號裝飾 -->
-        <path class="doodle" d="M165 40 L174 50 L195 28" stroke="#e99580" stroke-width="4"/>
+        <use href="#shaun-base" transform="translate(68 52) scale(0.85)"/>
+        <!-- Phosphor Duotone 護照文件 Icon -->
+        <g transform="translate(120 45)" class="ico-duo">
+          <rect x="0" y="0" width="36" height="50" rx="4" class="ico-bg-sage" stroke-width="2.5"/>
+          <line x1="8" y1="12" x2="28" y2="12" stroke-width="2.2"/>
+          <line x1="8" y1="22" x2="24" y2="22" stroke-width="2.2"/>
+          <circle cx="18" cy="34" r="5" class="ico-bg-yellow" stroke-width="2"/>
+        </g>
+        <path class="doodle" d="M168 36 L178 46 L198 22" stroke="#e99580" stroke-width="4"/>
       </svg>
     </div>
 
@@ -284,30 +367,19 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
   <section class="day-panel" id="day1" role="tabpanel" aria-labelledby="tab1">
     <div class="day-head">
       <div><div class="day-no">DAY 01 · TUE · 12/29</div><h2>抵達首爾</h2><p>下班後一起出發啦！！</p></div>
-      <!-- 笑笑羊推著行李箱出發 -->
+      <!-- 笑笑羊 + 行李箱插圖 -->
       <svg class="day-illustration" viewBox="0 0 220 150" aria-label="笑笑羊推著行李箱去旅行">
         <use href="#shaun-base" transform="translate(65 52) scale(0.85)"/>
-        <!-- 行李箱 -->
-        <rect x="110" y="58" width="45" height="58" rx="8" class="sheep-fleece" fill="#f7efc9"/>
-        <line x1="122" y1="58" x2="122" y2="44" stroke="#292825" stroke-width="3"/>
-        <line x1="142" y1="58" x2="142" y2="44" stroke="#292825" stroke-width="3"/>
-        <line x1="118" y1="44" x2="146" y2="44" stroke="#292825" stroke-width="3"/>
-        <line x1="120" y1="74" x2="145" y2="74" stroke="#292825" stroke-width="2"/>
-        <line x1="120" y1="88" x2="145" y2="88" stroke="#292825" stroke-width="2"/>
-        <circle cx="118" cy="118" r="4" fill="#292825"/><circle cx="147" cy="118" r="4" fill="#292825"/>
-        <!-- 機場廣播訊號裝飾 -->
-        <path class="doodle" d="M175 45 Q188 55 175 65 M184 38 Q202 55 184 72"/>
+        <use href="#ico-luggage" transform="translate(125 55) scale(1.1)"/>
       </svg>
     </div>
     <div class="cards">
       <article class="card">
         <div class="card-top">
+          <!-- 羊 + 雙色飛機 Icon (桃機出發) -->
           <svg viewBox="0 0 260 145">
-            <!-- 笑笑羊在機場手拿護照 -->
-            <use href="#shaun-base" transform="translate(100 48) scale(0.8)"/>
-            <rect x="125" y="45" width="28" height="38" rx="3" fill="#cbd6cb" stroke="#292825" stroke-width="2.2"/>
-            <line x1="130" y1="56" x2="148" y2="56" stroke="#292825" stroke-width="1.8"/>
-            <path class="doodle" d="M175 35 L220 22 L205 50 Z" fill="#dce8e9"/>
+            <use href="#shaun-base" transform="translate(90 50) scale(0.8)"/>
+            <use href="#ico-plane" transform="translate(150 45) scale(1.15)"/>
           </svg>
         </div>
         <div class="card-body">
@@ -320,12 +392,12 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 
       <article class="card">
         <div class="card-top">
+          <!-- 羊 + 雙色飛機起飛 Icon -->
           <svg viewBox="0 0 260 145">
-            <!-- 飛機舷窗裡的笑笑羊 -->
-            <ellipse cx="130" cy="72" rx="42" ry="54" fill="#fffefa" stroke="#292825" stroke-width="3"/>
-            <ellipse cx="130" cy="72" rx="36" ry="48" fill="#dce8e9"/>
-            <use href="#shaun-base" transform="translate(130 65) scale(0.65)"/>
-            <path class="doodle" d="M30 40q15-10 30 0 M200 110q15-10 30 0"/>
+            <use href="#shaun-base" transform="translate(85 52) scale(0.78)"/>
+            <g transform="translate(150 40) rotate(-15)">
+              <use href="#ico-plane" transform="scale(1.1)"/>
+            </g>
           </svg>
         </div>
         <div class="card-body">
@@ -338,12 +410,10 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 
       <article class="card">
         <div class="card-top">
+          <!-- 羊 + 入境指標 Signpost Icon -->
           <svg viewBox="0 0 260 145">
-            <!-- 笑笑羊踏入冷冽首爾深夜看指示牌 -->
-            <use href="#shaun-base" transform="translate(85 50) scale(0.78)"/>
-            <rect x="135" y="32" width="75" height="38" rx="6" fill="#f5edc9" stroke="#292825" stroke-width="2.5"/>
-            <text x="142" y="56" font-size="12" font-weight="bold" fill="#292825">입국 Arrival</text>
-            <line x1="172" y1="70" x2="172" y2="120" stroke="#292825" stroke-width="3"/>
+            <use href="#shaun-base" transform="translate(85 50) scale(0.8)"/>
+            <use href="#ico-entry" transform="translate(145 44) scale(1.15)"/>
           </svg>
         </div>
         <div class="card-body">
@@ -356,12 +426,10 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 
       <article class="card">
         <div class="card-top">
+          <!-- 羊 + 雙色行李箱與鑰匙 Icon (入住) -->
           <svg viewBox="0 0 260 145">
-            <!-- 笑笑羊戴睡帽準備睡覺 -->
-            <use href="#shaun-base" transform="translate(130 54) scale(0.8)"/>
-            <path d="M120 20 Q130 0 160 12 L145 28 Z" fill="#e99580" stroke="#292825" stroke-width="2"/>
-            <circle cx="162" cy="12" r="4.5" fill="#fffefa" stroke="#292825" stroke-width="1.5"/>
-            <path class="doodle" d="M165 45 Q175 35 185 45 M180 30 Q190 20 200 30" stroke="#b0aba0"/>
+            <use href="#shaun-base" transform="translate(90 50) scale(0.8)"/>
+            <use href="#ico-luggage" transform="translate(150 48) scale(1.1)"/>
           </svg>
         </div>
         <div class="card-body">
@@ -379,31 +447,25 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
   <section class="day-panel" id="day2" role="tabpanel" aria-labelledby="tab2">
     <div class="day-head">
       <div><div class="day-no">DAY 02 · WED · 12/30</div><h2>滑雪一日遊</h2><p>滑雪、推大雪球、發雪球交朋友⛄️</p></div>
-      <!-- 笑笑羊踩雙板滑雪 -->
-      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="笑笑羊滑雪姿勢">
-        <path class="doodle fill-blue" d="M10 135 L80 50 L140 135 Z"/>
-        <!-- 笑笑羊傾斜滑雪姿態 -->
-        <g transform="translate(115 52) rotate(15) scale(0.85)">
-          <use href="#shaun-base"/>
-          <!-- 滑雪雙板 -->
-          <path class="doodle" d="M-40 85 Q0 86 45 75 M-35 96 Q5 97 50 86" stroke="#e99580" stroke-width="4"/>
-          <!-- 雪杖 -->
-          <line x1="-28" y1="30" x2="-35" y2="82" stroke="#292825" stroke-width="2.5"/>
-          <line x1="28" y1="30" x2="38" y2="80" stroke="#292825" stroke-width="2.5"/>
-        </g>
+      <!-- 羊 + 雙色滑雪裝備插圖 -->
+      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="笑笑羊滑雪裝備">
+        <use href="#shaun-base" transform="translate(75 52) scale(0.85)"/>
+        <use href="#ico-ski" transform="translate(135 48) scale(1.2)"/>
       </svg>
     </div>
     <div class="cards">
       <article class="card">
         <div class="card-top">
+          <!-- 羊 + 早起出發指標巴士 Icon -->
           <svg viewBox="0 0 260 145">
-            <!-- 笑笑羊搭乘接駁車出發 -->
-            <rect x="45" y="42" width="170" height="72" rx="14" fill="#f7efc9" stroke="#292825" stroke-width="3"/>
-            <circle cx="85" cy="114" r="14" class="sheep-skin"/><circle cx="85" cy="114" r="5" fill="#fffefa"/>
-            <circle cx="175" cy="114" r="14" class="sheep-skin"/><circle cx="175" cy="114" r="5" fill="#fffefa"/>
-            <rect x="65" y="52" width="38" height="28" rx="4" fill="#dce8e9" stroke="#292825" stroke-width="2"/>
-            <use href="#shaun-base" transform="translate(84 62) scale(0.4)"/>
-            <rect x="115" y="52" width="40" height="28" rx="4" fill="#dce8e9" stroke="#292825" stroke-width="2"/>
+            <use href="#shaun-base" transform="translate(85 50) scale(0.8)"/>
+            <!-- 雙色巴士 Icon -->
+            <g transform="translate(145 48)" class="ico-duo">
+              <rect x="0" y="0" width="46" height="34" rx="6" class="ico-bg-yellow" stroke-width="2.5"/>
+              <rect x="6" y="6" width="14" height="12" rx="2" class="ico-bg-blue" stroke-width="1.8"/>
+              <rect x="26" y="6" width="14" height="12" rx="2" class="ico-bg-blue" stroke-width="1.8"/>
+              <circle cx="10" cy="34" r="4" class="eye-p"/><circle cx="36" cy="34" r="4" class="eye-p"/>
+            </g>
           </svg>
         </div>
         <div class="card-body">
@@ -416,14 +478,19 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 
       <article class="card">
         <div class="card-top">
+          <!-- 範例 1：羊 + 雙色滑雪單板/雙板 Icon -->
           <svg viewBox="0 0 260 145">
-            <!-- 羊 + 滑雪板與護目鏡 -->
-            <use href="#shaun-base" transform="translate(130 52) scale(0.85)"/>
-            <!-- 護目鏡 -->
-            <path d="M118 30 Q130 24 142 30 Q146 38 142 42 Q130 36 118 42 Z" fill="#e99580" stroke="#292825" stroke-width="2"/>
-            <!-- 扛在肩上的滑雪板 -->
-            <line x1="75" y1="120" x2="185" y2="25" stroke="#cbd6cb" stroke-width="7" stroke-linecap="round"/>
-            <line x1="75" y1="120" x2="185" y2="25" stroke="#292825" stroke-width="1.8"/>
+            <g transform="translate(85 54) scale(0.85)">
+              <use href="#shaun-base"/>
+              <path d="M18 28 Q34 22 28 8" stroke="#292825" stroke-width="3" fill="none"/>
+            </g>
+            <g transform="translate(140 40) rotate(-16)">
+              <rect x="-12" y="-10" width="24" height="96" rx="11" fill="#e99580" stroke="#292825" stroke-width="2.8"/>
+              <rect x="-7" y="10" width="14" height="24" rx="4" fill="#f5edc9" stroke="#292825" stroke-width="2"/>
+              <rect x="-7" y="44" width="14" height="24" rx="4" fill="#f5edc9" stroke="#292825" stroke-width="2"/>
+              <line x1="-10" y1="22" x2="10" y2="22" stroke="#292825" stroke-width="2.5"/>
+              <line x1="-10" y1="56" x2="10" y2="56" stroke="#292825" stroke-width="2.5"/>
+            </g>
           </svg>
         </div>
         <div class="card-body">
@@ -436,15 +503,20 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 
       <article class="card">
         <div class="card-top">
+          <!-- 範例 2：羊 + 雙色拉麵碗 Icon -->
           <svg viewBox="0 0 260 145">
-            <!-- 笑笑羊大口吃熱呼呼拉麵 (羊+吃拉麵) -->
-            <use href="#shaun-base" transform="translate(130 48) scale(0.8)"/>
-            <!-- 拉麵大碗 -->
-            <path d="M98 90 C98 122 162 122 162 90 Z" fill="#e99580" stroke="#292825" stroke-width="2.8"/>
-            <line x1="94" y1="90" x2="166" y2="90" stroke="#292825" stroke-width="2.8"/>
-            <!-- 筷子與騰騰熱氣 -->
-            <line x1="120" y1="94" x2="160" y2="65" stroke="#f7efc9" stroke-width="3.5" stroke-linecap="round"/>
-            <path class="doodle" d="M125 78 Q120 68 126 58 M135 80 Q130 70 136 60" stroke="#d0cbc0" stroke-width="2"/>
+            <g transform="translate(85 50) scale(0.82)">
+              <use href="#shaun-base"/>
+              <path d="M-18 28 Q0 42 22 28" stroke="#292825" stroke-width="3.5" fill="none"/>
+            </g>
+            <g transform="translate(132 58)">
+              <path d="M0 24 C0 54 56 54 56 24 Z" fill="#cbd6cb" stroke="#292825" stroke-width="2.8"/>
+              <ellipse cx="28" cy="24" rx="28" ry="8" fill="#f7efc9" stroke="#292825" stroke-width="2.8"/>
+              <circle cx="20" cy="24" r="5" fill="#e99580" stroke="#292825" stroke-width="1.8"/>
+              <rect x="23" y="49" width="10" height="4" rx="1" fill="#292825"/>
+              <line x1="8" y1="20" x2="62" y2="4" stroke="#292825" stroke-width="3" stroke-linecap="round"/>
+              <path d="M20 12 Q16 4 21 -4 M28 10 Q24 2 29 -6 M36 12 Q32 4 37 -4" stroke="#292825" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            </g>
           </svg>
         </div>
         <div class="card-body">
@@ -462,26 +534,19 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
   <section class="day-panel" id="day3" role="tabpanel" aria-labelledby="tab3">
     <div class="day-head">
       <div><div class="day-no">DAY 03 · THU · 12/31</div><h2>景福宮・跨年夜</h2><p>要尬到晚上，睡飽再出發</p></div>
-      <!-- 笑笑羊穿韓服戴傳統笠帽 -->
-      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="穿韓服戴黑笠的笑笑羊">
-        <use href="#shaun-base" transform="translate(110 58) scale(0.85)"/>
-        <!-- 黑色朝鮮笠帽 -->
-        <ellipse cx="110" cy="24" rx="38" ry="5" fill="#242320" stroke="#292825" stroke-width="2"/>
-        <rect x="98" y="8" width="24" height="16" rx="2" fill="#242320" stroke="#292825" stroke-width="2"/>
-        <!-- 彩色韓服綢緞 -->
-        <path d="M85 82 Q110 92 135 82 L140 105 Q110 114 80 105 Z" fill="#cbd6cb" stroke="#292825" stroke-width="2.5"/>
+      <!-- 羊 + 雙色宮殿與煙火 -->
+      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="笑笑羊在宮殿跨年">
+        <use href="#shaun-base" transform="translate(70 52) scale(0.85)"/>
+        <use href="#ico-palace" transform="translate(125 45) scale(1.15)"/>
       </svg>
     </div>
     <div class="cards">
       <article class="card">
         <div class="card-top">
+          <!-- 羊 + 咖啡早午餐 Icon -->
           <svg viewBox="0 0 260 145">
-            <!-- 羊 + 早午餐吐司與咖啡 -->
-            <use href="#shaun-base" transform="translate(95 50) scale(0.78)"/>
-            <rect x="135" y="74" width="38" height="38" rx="6" fill="#f7efc9" stroke="#292825" stroke-width="2.5"/>
-            <!-- 咖啡杯 -->
-            <rect x="180" y="82" width="26" height="30" rx="3" fill="#cbd6cb" stroke="#292825" stroke-width="2.5"/>
-            <path class="doodle" d="M206 88 Q216 96 206 104"/>
+            <use href="#shaun-base" transform="translate(90 50) scale(0.8)"/>
+            <use href="#ico-coffee" transform="translate(150 48) scale(1.1)"/>
           </svg>
         </div>
         <div class="card-body">
@@ -494,11 +559,13 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 
       <article class="card">
         <div class="card-top">
+          <!-- 範例 3：羊 + 雙色景福宮殿 Icon -->
           <svg viewBox="0 0 260 145">
-            <!-- 羊在宮殿瓦簷下 -->
-            <path class="doodle fill-coral" d="M30 45 Q130 15 230 45 L215 58 Q130 35 45 58 Z"/>
-            <use href="#shaun-base" transform="translate(130 65) scale(0.75)"/>
-            <ellipse cx="130" cy="35" rx="32" ry="4" fill="#242320"/>
+            <g transform="translate(80 52) scale(0.82)">
+              <use href="#shaun-base"/>
+              <path d="M-15 15 L12 36 L6 42 L-20 20 Z" fill="#e99580" stroke="#292825" stroke-width="2"/>
+            </g>
+            <use href="#ico-palace" transform="translate(145 42) scale(1.2)"/>
           </svg>
         </div>
         <div class="card-body">
@@ -511,12 +578,10 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 
       <article class="card">
         <div class="card-top">
+          <!-- 羊 + 韓屋聚落 Icon -->
           <svg viewBox="0 0 260 145">
-            <!-- 笑笑羊與傳統韓屋木窗瓦頂 -->
-            <rect x="55" y="45" width="65" height="75" fill="#f5edc9" stroke="#292825" stroke-width="2.5"/>
-            <line x1="87" y1="45" x2="87" y2="120" stroke="#292825" stroke-width="2"/>
-            <line x1="55" y1="82" x2="120" y2="82" stroke="#292825" stroke-width="2"/>
-            <use href="#shaun-base" transform="translate(170 58) scale(0.78)"/>
+            <use href="#shaun-base" transform="translate(85 50) scale(0.8)"/>
+            <use href="#ico-hanok" transform="translate(145 44) scale(1.15)"/>
           </svg>
         </div>
         <div class="card-body">
@@ -529,16 +594,10 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 
       <article class="card">
         <div class="card-top">
+          <!-- 羊 + 調酒酒杯 Icon (跨年派對) -->
           <svg viewBox="0 0 260 145">
-            <!-- 笑笑羊在酒吧倒數跨年乾杯 -->
-            <use href="#shaun-base" transform="translate(100 50) scale(0.8)"/>
-            <!-- 乾杯調酒與氣泡 -->
-            <path d="M145 68 L165 96 L145 96 Z" fill="#dce8e9" stroke="#292825" stroke-width="2"/>
-            <line x1="155" y1="96" x2="155" y2="114" stroke="#292825" stroke-width="2.5"/>
-            <path d="M185 68 L165 96 L185 96 Z" fill="#f7efc9" stroke="#292825" stroke-width="2"/>
-            <line x1="175" y1="96" x2="175" y2="114" stroke="#292825" stroke-width="2.5"/>
-            <!-- 跨年小煙火 -->
-            <path class="doodle" d="M165 42 L165 28 M155 35 L144 26 M175 35 L186 26" stroke="#e99580"/>
+            <use href="#shaun-base" transform="translate(85 50) scale(0.8)"/>
+            <use href="#ico-bar" transform="translate(145 45) scale(1.15)"/>
           </svg>
         </div>
         <div class="card-body">
@@ -556,23 +615,23 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
   <section class="day-panel" id="day4" role="tabpanel" aria-labelledby="day4tab">
     <div class="day-head">
       <div><div class="day-no">DAY 04 · FRI · 01/01</div><h2>冰上漫步・明洞</h2><p>戶外滑冰＋明洞逛街</p></div>
-      <!-- 笑笑羊穿冰刀鞋溜冰 -->
-      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="笑笑羊穿冰刀鞋滑冰">
-        <use href="#shaun-base" transform="translate(110 46) scale(0.85)"/>
-        <!-- 冰刀鞋與銀色冰刀 -->
-        <line x1="85" y1="126" x2="115" y2="126" stroke="#292825" stroke-width="3"/>
-        <line x1="115" y1="126" x2="145" y2="126" stroke="#292825" stroke-width="3"/>
-        <path class="doodle" d="M70 132 Q120 126 170 134" stroke="#d0e2e5" stroke-width="3"/>
+      <!-- 羊 + 冰刀鞋溜冰插圖 -->
+      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="笑笑羊滑冰">
+        <use href="#shaun-base" transform="translate(70 50) scale(0.85)"/>
+        <use href="#ico-skate" transform="translate(130 50) scale(1.2)"/>
       </svg>
     </div>
     <div class="cards">
       <article class="card">
         <div class="card-top">
+          <!-- 羊 + 吐司早餐三明治 Icon -->
           <svg viewBox="0 0 260 145">
-            <!-- 羊 + 拿三明治早餐 -->
-            <use href="#shaun-base" transform="translate(100 48) scale(0.8)"/>
-            <path d="M135 65 L170 65 L152 98 Z" fill="#f7efc9" stroke="#292825" stroke-width="2.5"/>
-            <rect x="140" y="75" width="22" height="6" fill="#e99580"/>
+            <use href="#shaun-base" transform="translate(90 50) scale(0.8)"/>
+            <g transform="translate(150 50)" class="ico-duo">
+              <polygon points="0,32 38,4 38,32" class="ico-bg-yellow" stroke-width="2.5"/>
+              <rect x="8" y="24" width="22" height="6" class="ico-bg-coral" stroke-width="1.5"/>
+              <line x1="0" y1="32" x2="38" y2="32" stroke-width="2.5"/>
+            </g>
           </svg>
         </div>
         <div class="card-body">
@@ -585,11 +644,10 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 
       <article class="card">
         <div class="card-top">
+          <!-- 羊 + 溜冰鞋 Skate Icon -->
           <svg viewBox="0 0 260 145">
-            <!-- 羊在首爾廣場溜冰場 -->
-            <ellipse cx="130" cy="115" rx="100" ry="20" fill="#dce8e9" stroke="#292825" stroke-width="2"/>
-            <use href="#shaun-base" transform="translate(130 52) scale(0.78)"/>
-            <line x1="110" y1="118" x2="150" y2="118" stroke="#292825" stroke-width="3"/>
+            <use href="#shaun-base" transform="translate(85 50) scale(0.8)"/>
+            <use href="#ico-skate" transform="translate(145 46) scale(1.15)"/>
           </svg>
         </div>
         <div class="card-body">
@@ -602,11 +660,13 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 
       <article class="card">
         <div class="card-top">
+          <!-- 羊 + 美食餐盤餃子 Icon -->
           <svg viewBox="0 0 260 145">
-            <!-- 羊大口吃明洞餃子與刀削麵 -->
-            <use href="#shaun-base" transform="translate(100 48) scale(0.8)"/>
-            <path d="M136 78 Q158 55 178 78 Z" fill="#faf7ee" stroke="#292825" stroke-width="2.5"/>
-            <circle cx="157" cy="74" r="2" fill="#292825"/>
+            <use href="#shaun-base" transform="translate(85 50) scale(0.8)"/>
+            <g transform="translate(145 52)" class="ico-duo">
+              <ellipse cx="24" cy="24" rx="22" ry="14" class="ico-bg-sage" stroke-width="2.4"/>
+              <path d="M12 24 Q24 12 36 24 Z" class="ico-bg-yellow" stroke-width="2"/>
+            </g>
           </svg>
         </div>
         <div class="card-body">
@@ -619,15 +679,10 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 
       <article class="card">
         <div class="card-top">
+          <!-- 羊 + 劇場面具/亂打秀 Icon -->
           <svg viewBox="0 0 260 145">
-            <!-- 羊敲著平底鍋看亂打秀 (羊+NANTA廚具) -->
-            <use href="#shaun-base" transform="translate(100 48) scale(0.8)"/>
-            <!-- 廚師帽 -->
-            <path d="M92 18 Q100 2 108 18 Z" fill="#faf7ee" stroke="#292825" stroke-width="2"/>
-            <!-- 平底鍋與打擊手杖 -->
-            <ellipse cx="155" cy="88" rx="22" ry="14" fill="#cbd6cb" stroke="#292825" stroke-width="2.5"/>
-            <line x1="175" y1="88" x2="200" y2="88" stroke="#292825" stroke-width="4" stroke-linecap="round"/>
-            <line x1="120" y1="85" x2="145" y2="72" stroke="#292825" stroke-width="3"/>
+            <use href="#shaun-base" transform="translate(85 50) scale(0.8)"/>
+            <use href="#ico-nanta" transform="translate(145 45) scale(1.15)"/>
           </svg>
         </div>
         <div class="card-body">
@@ -640,11 +695,10 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 
       <article class="card">
         <div class="card-top">
+          <!-- 羊 + 購物提袋 Icon -->
           <svg viewBox="0 0 260 145">
-            <!-- 羊手提化妝品購物袋 -->
-            <use href="#shaun-base" transform="translate(100 50) scale(0.8)"/>
-            <rect x="135" y="65" width="40" height="46" rx="5" fill="#f7efc9" stroke="#292825" stroke-width="2.5"/>
-            <path class="doodle" d="M146 65 Q155 50 164 65"/>
+            <use href="#shaun-base" transform="translate(85 50) scale(0.8)"/>
+            <use href="#ico-bag" transform="translate(145 46) scale(1.15)"/>
           </svg>
         </div>
         <div class="card-body">
@@ -662,23 +716,19 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
   <section class="day-panel" id="day5" role="tabpanel" aria-labelledby="tab5">
     <div class="day-head">
       <div><div class="day-no">DAY 05 · SAT · 01/02</div><h2>聖水・漢江・星空<br>Seoul Slow Day</h2><p>潮流選物、雪橇和城市地標一次收集。</p></div>
-      <!-- 笑笑羊提著潮流選物購物袋與相機 -->
-      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="笑笑羊提著文青袋逛聖水">
-        <use href="#shaun-base" transform="translate(85 52) scale(0.85)"/>
-        <!-- 聖水文青紙袋 -->
-        <rect x="122" y="62" width="42" height="52" rx="4" fill="#cbd6cb" stroke="#292825" stroke-width="2.5"/>
-        <path class="doodle" d="M133 62 Q143 46 153 62"/>
-        <text x="133" y="92" font-size="11" font-weight="900" fill="#292825">SEONG</text>
+      <!-- 羊 + 潮流購物與雪橇插圖 -->
+      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="笑笑羊逛聖水玩雪橇">
+        <use href="#shaun-base" transform="translate(70 50) scale(0.85)"/>
+        <use href="#ico-bag" transform="translate(125 45) scale(1.1)"/>
       </svg>
     </div>
     <div class="cards">
       <article class="card">
         <div class="card-top">
+          <!-- 羊 + 咖啡早午餐 Icon -->
           <svg viewBox="0 0 260 145">
-            <!-- 羊 + 聖水工業風咖啡杯 -->
-            <use href="#shaun-base" transform="translate(100 48) scale(0.8)"/>
-            <rect x="140" y="65" width="34" height="42" rx="5" fill="#f5edc9" stroke="#292825" stroke-width="2.5"/>
-            <line x1="145" y1="80" x2="169" y2="80" stroke="#e99580" stroke-width="2.5"/>
+            <use href="#shaun-base" transform="translate(85 50) scale(0.8)"/>
+            <use href="#ico-coffee" transform="translate(145 48) scale(1.15)"/>
           </svg>
         </div>
         <div class="card-body">
@@ -691,12 +741,10 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 
       <article class="card">
         <div class="card-top">
+          <!-- 羊 + 潮流選物袋 Icon -->
           <svg viewBox="0 0 260 145">
-            <!-- 羊拿著潮流墨鏡逛街 -->
-            <use href="#shaun-base" transform="translate(130 50) scale(0.8)"/>
-            <rect x="116" y="27" width="12" height="7" rx="1.5" fill="#292825"/>
-            <rect x="132" y="27" width="12" height="7" rx="1.5" fill="#292825"/>
-            <line x1="128" y1="30" x2="132" y2="30" stroke="#292825" stroke-width="2"/>
+            <use href="#shaun-base" transform="translate(85 50) scale(0.8)"/>
+            <use href="#ico-bag" transform="translate(145 46) scale(1.15)"/>
           </svg>
         </div>
         <div class="card-body">
@@ -709,12 +757,10 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 
       <article class="card">
         <div class="card-top">
+          <!-- 羊 + 漢江冬季雪橇 Icon -->
           <svg viewBox="0 0 260 145">
-            <!-- 笑笑羊坐紅色雪橇從斜坡滑下 (羊+雪橇) -->
-            <path class="doodle" d="M30 45 Q120 85 230 115" stroke="#cbd6cb" stroke-width="3"/>
-            <!-- 紅色雪橇板 -->
-            <path d="M100 85 Q135 100 170 102 L178 95 L115 80 Z" fill="#e99580" stroke="#292825" stroke-width="2.5"/>
-            <use href="#shaun-base" transform="translate(132 46) rotate(10) scale(0.72)"/>
+            <use href="#shaun-base" transform="translate(85 50) scale(0.8)"/>
+            <use href="#ico-sled" transform="translate(145 48) scale(1.15)"/>
           </svg>
         </div>
         <div class="card-body">
@@ -727,10 +773,12 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 
       <article class="card">
         <div class="card-top">
+          <!-- 羊 + 東大門商圈衣飾 Icon -->
           <svg viewBox="0 0 260 145">
-            <!-- 笑笑羊與東大門 DDP 太空船建築 -->
-            <path d="M40 95 Q130 50 220 95 Q130 115 40 95 Z" fill="#dce8e9" stroke="#292825" stroke-width="2.5"/>
-            <use href="#shaun-base" transform="translate(130 50) scale(0.7)"/>
+            <use href="#shaun-base" transform="translate(85 50) scale(0.8)"/>
+            <g transform="translate(145 48)" class="ico-duo">
+              <path d="M10 6 L18 12 C22 14 26 14 30 12 L38 6 L46 16 L38 22 V44 H10 V22 L2 16 Z" class="ico-bg-sage" stroke-width="2.4"/>
+            </g>
           </svg>
         </div>
         <div class="card-body">
@@ -748,24 +796,19 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
   <section class="day-panel" id="day6" role="tabpanel" aria-labelledby="tab6">
     <div class="day-head">
       <div><div class="day-no">DAY 06 · SUN · 01/03</div><h2>弘大慢慢逛<br>One Last Stroll</h2><p>留給弘大的最後一天，吃喜歡的、買想買的。</p></div>
-      <!-- 笑笑羊依依不捨跟首爾說掰掰 -->
+      <!-- 羊揮手道別與回程飛機 -->
       <svg class="day-illustration" viewBox="0 0 220 150" aria-label="笑笑羊揮手告別首爾">
-        <use href="#shaun-base" transform="translate(100 52) scale(0.85)"/>
-        <!-- 揮動的羊蹄手 -->
-        <path class="doodle" d="M120 45 Q145 28 140 10"/>
-        <ellipse cx="140" cy="10" rx="4.5" ry="3" class="sheep-skin"/>
-        <!-- 回程小飛機 -->
-        <path class="doodle" d="M165 30 L195 24 L185 42 Z" fill="#cbd6cb"/>
+        <use href="#shaun-base" transform="translate(70 52) scale(0.85)"/>
+        <use href="#ico-plane" transform="translate(130 45) scale(1.1)"/>
       </svg>
     </div>
     <div class="cards">
       <article class="card">
         <div class="card-top">
+          <!-- 羊 + 咖啡廳早午餐 Icon -->
           <svg viewBox="0 0 260 145">
-            <!-- 羊 + 弘大咖啡廳 -->
-            <use href="#shaun-base" transform="translate(100 48) scale(0.8)"/>
-            <ellipse cx="150" cy="98" rx="24" ry="8" fill="#f5edc9" stroke="#292825" stroke-width="2"/>
-            <path d="M136 78 C136 94 164 94 164 78 Z" fill="#cbd6cb" stroke="#292825" stroke-width="2.2"/>
+            <use href="#shaun-base" transform="translate(85 50) scale(0.8)"/>
+            <use href="#ico-coffee" transform="translate(145 48) scale(1.15)"/>
           </svg>
         </div>
         <div class="card-body">
@@ -778,11 +821,10 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 
       <article class="card">
         <div class="card-top">
+          <!-- 羊 + Olive Young 美妝購物袋 Icon -->
           <svg viewBox="0 0 260 145">
-            <!-- 羊滿載而歸 Olive Young 戰利品 -->
-            <use href="#shaun-base" transform="translate(90 50) scale(0.8)"/>
-            <rect x="135" y="65" width="48" height="48" rx="5" fill="#cbd6cb" stroke="#292825" stroke-width="2.5"/>
-            <text x="142" y="94" font-size="12" font-weight="900" fill="#292825">OLIVE</text>
+            <use href="#shaun-base" transform="translate(85 50) scale(0.8)"/>
+            <use href="#ico-bag" transform="translate(145 46) scale(1.15)"/>
           </svg>
         </div>
         <div class="card-body">
@@ -795,11 +837,13 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 
       <article class="card">
         <div class="card-top">
+          <!-- 羊 + 散步林蔭道樹木 Icon -->
           <svg viewBox="0 0 260 145">
-            <!-- 羊在延南洞林蔭道漫步 -->
-            <path class="doodle" d="M50 115 Q130 95 210 115" stroke="#cbd6cb" stroke-width="3"/>
-            <path class="doodle fill-sage" d="M60 100 Q65 60 80 60 Q95 60 100 100 Z"/>
-            <use href="#shaun-base" transform="translate(150 54) scale(0.75)"/>
+            <use href="#shaun-base" transform="translate(85 50) scale(0.8)"/>
+            <g transform="translate(145 46)" class="ico-duo">
+              <circle cx="24" cy="20" r="16" class="ico-bg-sage" stroke-width="2.5"/>
+              <line x1="24" y1="36" x2="24" y2="48" stroke-width="3"/>
+            </g>
           </svg>
         </div>
         <div class="card-body">
@@ -812,11 +856,10 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
 
       <article class="card">
         <div class="card-top">
+          <!-- 羊 + 行李箱準備前往機場 Icon -->
           <svg viewBox="0 0 260 145">
-            <!-- 羊整理大爆滿行李箱準備去機場 -->
-            <rect x="100" y="70" width="85" height="50" rx="8" fill="#f7efc9" stroke="#292825" stroke-width="2.8"/>
-            <use href="#shaun-base" transform="translate(75 52) scale(0.78)"/>
-            <circle cx="115" cy="120" r="4" fill="#292825"/><circle cx="170" cy="120" r="4" fill="#292825"/>
+            <use href="#shaun-base" transform="translate(85 50) scale(0.8)"/>
+            <use href="#ico-luggage" transform="translate(145 48) scale(1.15)"/>
           </svg>
         </div>
         <div class="card-body">
@@ -864,7 +907,7 @@ tabs.forEach((tab,index)=>{
 });
 tabs.forEach((tab,i)=>tab.tabIndex=i===0?0:-1);
 
-// 一鍵複製文字到剪貼簿功能（方便手機複製地址）
+// 一鍵複製文字到剪貼簿功能
 function copyText(elementId) {
   const text = document.getElementById(elementId).innerText;
   navigator.clipboard.writeText(text).then(()=>{
