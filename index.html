@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fbfaf6">
+<title>Seoul Winter Diary｜首爾冬日旅行手帳</title>
+<style>
+:root{
+  --paper:#fbfaf6; --ink:#292825; --muted:#77766f; --line:#393832;
+  --butter:#f5edc9; --coral:#e99580; --sage:#cbd6cb; --blue:#dce8e9;
+  --white:#fffefa; --soft:#f2f0e9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:#b96f5d}
+button{font:inherit}
+.wrap{width:min(1040px,calc(100% - 36px));margin:auto}
+.hero{padding:42px 0 28px;text-align:center;position:relative}
+.kicker{font-size:11px;letter-spacing:.22em;color:var(--muted);font-weight:700}
+h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:12px 0 8px;font-weight:900}
+.subtitle{color:var(--muted);font-size:14px;margin:0}
+.hero-art{width:min(520px,100%);height:180px;margin:18px auto 0;display:block}
+.stamp{display:inline-block;border:1.5px solid var(--ink);border-radius:50%;padding:7px 13px;font-size:11px;transform:rotate(-7deg);margin-top:15px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 28px}
+.summary div{background:var(--white);border:1px solid #dedbd1;border-radius:14px;padding:12px;text-align:center}
+.summary strong{display:block;font-size:18px}.summary span{font-size:11px;color:var(--muted)}
+.section-label{font-size:11px;letter-spacing:.18em;color:var(--muted);font-weight:800;margin:24px 0 10px}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;position:sticky;top:0;z-index:10;background:rgba(251,250,246,.94);backdrop-filter:blur(8px);padding:10px 0 12px}
+.tab{border:1.5px solid var(--line);background:var(--white);border-radius:12px;padding:10px 4px;cursor:pointer;transition:.2s}
+.tab b{display:block;font-size:14px}.tab small{font-size:10px;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--butter);box-shadow:3px 3px 0 var(--ink);transform:translate(-1px,-1px)}
+.day-panel{display:none;padding:18px 0 42px}.day-panel.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+.day-head{display:grid;grid-template-columns:1fr 210px;gap:20px;align-items:center;border-bottom:1.5px solid var(--ink);padding:14px 0 22px;margin-bottom:20px}
+.day-no{font-size:11px;letter-spacing:.2em;color:var(--muted);font-weight:800}
+.day-head h2{font-size:clamp(25px,4vw,36px);margin:4px 0 3px;line-height:1.25}
+.day-head p{margin:0;color:var(--muted);font-size:13px}
+.day-illustration{width:100%;height:150px;background:var(--white);border:1px solid #e4e0d6;border-radius:18px;padding:8px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--white);border:1.3px solid #d9d6cc;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card-top{height:145px;background:#fffefa;display:flex;align-items:center;justify-content:center;border-bottom:1px dashed #dedbd1}
+.card-top svg{width:100%;height:100%;max-width:300px}
+.card-body{padding:15px 17px 17px;display:flex;flex-direction:column;flex:1}
+.time{font-size:11px;color:#8b766c;font-weight:800;letter-spacing:.08em}
+.card h3{font-size:18px;margin:3px 0 7px}
+.card p{font-size:13px;color:#66645d;margin:0 0 12px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.links a{font-size:11px;border:1px solid #bdb9ae;border-radius:999px;padding:5px 10px;text-decoration:none;background:#fff}
+.links a:hover{background:var(--butter);border-color:var(--ink)}
+.note{margin-top:18px;background:#f4f1e7;border-left:3px solid var(--coral);padding:12px 15px;border-radius:0 12px 12px 0;font-size:12px;color:#5f5c54}
+.note strong{color:var(--ink)}
+.footer{border-top:1px solid #d9d6cc;padding:24px 0 42px;text-align:center;color:var(--muted);font-size:11px}
+.doodle{stroke:#292825;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.fill-yellow{fill:#f7efc9}.fill-coral{fill:#e99580}.fill-sage{fill:#cbd6cb}.fill-blue{fill:#dce8e9}.fill-white{fill:#fffefa}
+@media(max-width:650px){
+ .wrap{width:min(100% - 24px,560px)}.hero{padding-top:30px}.hero-art{height:140px}
+ .tabs{grid-template-columns:repeat(3,1fr);gap:7px}.tab{padding:8px 3px}
+ .day-head{grid-template-columns:1fr 118px;gap:10px}.day-illustration{height:112px}
+ .cards{grid-template-columns:1fr}.card-top{height:135px}
+ .summary{gap:6px}.summary div{padding:9px 4px}.summary strong{font-size:16px}
+}
+@media print{
+ .tabs{position:static}.tab{display:none}.day-panel{display:block!important;break-inside:avoid}.card{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="hero wrap">
+  <div class="kicker">A LITTLE WINTER ADVENTURE · SEOUL, KOREA</div>
+  <h1>Seoul Winter Diary</h1>
+  <p class="subtitle">首爾冬日旅行手帳・六天五夜</p>
+  <svg class="hero-art" viewBox="0 0 520 180" role="img" aria-label="手繪風滑雪人物與雪山插畫">
+    <path class="doodle" d="M30 145 Q100 120 155 143 T280 140 T490 137"/>
+    <path class="doodle fill-blue" d="M95 137 L174 52 L245 137 Z"/>
+    <path class="doodle fill-white" d="M145 83 L174 52 L202 85 L185 78 L173 91 L160 78 Z"/>
+    <path class="doodle fill-sage" d="M260 140 L340 66 L425 140 Z"/>
+    <path class="doodle fill-white" d="M316 89 L340 66 L369 94 L351 87 L339 99 L329 88 Z"/>
+    <circle cx="255" cy="48" r="17" class="doodle fill-yellow"/>
+    <path class="doodle" d="M255 20v-9 M255 85v-9 M227 48h-9 M292 48h-9 M235 28l-7-7 M276 69l7 7"/>
+    <g transform="translate(210 88) rotate(-8)">
+      <circle cx="0" cy="0" r="13" class="doodle fill-yellow"/>
+      <path class="doodle" d="M-10 -7 Q0 -22 12 -8" />
+      <path class="doodle" d="M-2 14 L-15 48 M8 13 L24 44 M-14 28 L-33 40 M17 27 L34 14"/>
+      <path class="doodle" d="M-28 54 Q0 62 34 48"/>
+      <path class="doodle fill-coral" d="M-13 16 Q0 8 14 17 L21 42 L-22 45 Z"/>
+    </g>
+    <path class="doodle" d="M55 40q8-12 16 0q8-12 16 0 M440 47q8-12 16 0q8-12 16 0"/>
+    <path class="doodle" d="M470 92l5 8 9 2-9 3-5 8-3-8-8-3 8-2z"/>
+  </svg>
+  <div class="stamp">WINTER 2026—2027</div>
+</header>
+
+<main class="wrap">
+  <div class="summary">
+    <div><strong>6 DAYS</strong><span>六天行程</span></div>
+    <div><strong>5 NIGHTS</strong><span>五晚住宿</span></div>
+    <div><strong>SEOUL</strong><span>韓國・首爾</span></div>
+  </div>
+
+  <div class="section-label">DAILY ITINERARY / 每日行程</div>
+  <nav class="tabs" role="tablist" aria-label="每日行程">
+    <button class="tab" role="tab" aria-selected="true" aria-controls="day1" id="tab1" data-day="day1"><b>DAY 01</b><small>12/29 抵達</small></button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="day2" id="tab2" data-day="day2"><b>DAY 02</b><small>12/30 滑雪</small></button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="day3" id="tab3" data-day="day3"><b>DAY 03</b><small>12/31 跨年</small></button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="day4" id="day4tab" data-day="day4"><b>DAY 04</b><small>01/01 明洞</small></button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="day5" id="tab5" data-day="day5"><b>DAY 05</b><small>01/02 聖水</small></button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="day6" id="tab6" data-day="day6"><b>DAY 06</b><small>01/03 弘大</small></button>
+  </nav>
+
+  <section class="day-panel active" id="day1" role="tabpanel" aria-labelledby="tab1">
+    <div class="day-head">
+      <div><div class="day-no">DAY 01 · TUE · 12/29</div><h2>抵達首爾<br>Winter Begins</h2><p>搭上飛機，正式展開冬日旅程。</p></div>
+      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="飛機與行李箱手繪插畫">
+        <path class="doodle" d="M20 115q30-10 60 0t60 0t60 0"/>
+        <g transform="translate(38 35) rotate(-8)"><path class="doodle fill-blue" d="M0 34l50-9 25-24q7-4 8 4L72 28l38 9q8 4 0 8l-43-1-19 23q-6 5-8-2l9-22-49-2q-8-2 0-7z"/></g>
+        <rect x="145" y="76" width="43" height="48" rx="7" class="doodle fill-yellow"/>
+        <path class="doodle" d="M156 76v-9q0-8 10-8t10 8v9 M156 91h20 M156 101h20"/>
+        <path class="doodle" d="M23 28q8-10 16 0q8-10 16 0 M180 35l4 7 8 2-8 3-4 7-3-7-8-3 8-2z"/>
+      </svg>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle" d="M22 110q45-15 90 0t120 0"/><g transform="translate(60 30) rotate(-8)"><path class="doodle fill-blue" d="M0 34l50-9 25-24q7-4 8 4L72 28l38 9q8 4 0 8l-43-1-19 23q-6 5-8-2l9-22-49-2q-8-2 0-7z"/></g><path class="doodle" d="M190 25q8-10 16 0q8-10 16 0"/></svg></div><div class="card-body"><div class="time">18:30</div><h3>桃園機場集合</h3><p>辦理報到、行李托運，確認護照與登機資料，準備搭乘晚班飛機。</p><div class="links"><a target="_blank" href="https://www.taoyuan-airport.com/">桃園機場官網 ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-yellow" d="M75 35q55-25 110 0v75q-55 25-110 0z"/><path class="doodle" d="M95 55h70 M95 72h70 M95 89h45"/><path class="doodle" d="M40 30l5 9 10 2-10 4-5 9-4-9-10-4 10-2z M210 95l4 7 8 2-8 3-4 7-3-7-8-3 8-2z"/></svg></div><div class="card-body"><div class="time">20:00</div><h3>桃園起飛</h3><p>搭機前往首爾，飛行途中好好休息，抵達後還有入境與接送流程。</p><div class="links"><a target="_blank" href="https://www.airport.kr/ap/en/index.do">仁川機場資訊 ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-blue" d="M32 105q28-48 58 0q28-48 58 0q28-48 58 0z"/><path class="doodle" d="M45 105h150 M105 36q10-14 20 0q10-14 20 0 M125 18v-8"/></svg></div><div class="card-body"><div class="time">23:30</div><h3>抵達首爾</h3><p>預計23:30抵達，完成入境、領取行李後，前往機場接送集合點。</p><div class="links"><a target="_blank" href="https://www.airport.kr/ap/en/index.do">機場交通資訊 ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><rect x="78" y="45" width="105" height="70" rx="9" class="doodle fill-yellow"/><path class="doodle" d="M95 45v-13q0-12 15-12t15 12v13 M100 78q18-22 36 0q18-22 36 0"/><path class="doodle" d="M40 30q8-10 16 0q8-10 16 0"/></svg></div><div class="card-body"><div class="time">約 00:30–01:30</div><h3>機場接送・入住</h3><p>車程約45分鐘，抵達住宿後簡單吃宵夜、整理行李，早點休息。</p><div class="links"><a target="_blank" href="https://map.naver.com/">住宿周邊地圖 ↗</a></div></div></article>
+    </div>
+    <div class="note"><strong>小提醒：</strong>深夜抵達，建議事先確認接送司機聯絡方式、上車地點及住宿入住方式。宵夜以住宿附近便利商店或外送為主。</div>
+  </section>
+
+  <section class="day-panel" id="day2" role="tabpanel" aria-labelledby="tab2">
+    <div class="day-head">
+      <div><div class="day-no">DAY 02 · WED · 12/30</div><h2>滑雪一日遊<br>Let’s Go Skiing!</h2><p>今天的任務只有一個：盡情玩雪！</p></div>
+      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="滑雪人物手繪插畫"><path class="doodle fill-blue" d="M10 125L75 40l48 85z M90 125l55-72 65 72z"/><path class="doodle" d="M60 57l15-17 15 20 M130 75l15-22 20 25"/><circle cx="108" cy="45" r="13" class="doodle fill-yellow"/><path class="doodle fill-coral" d="M95 60q15-10 28 0l12 35-44 0z"/><path class="doodle" d="M105 95l-20 22 M125 95l22 19 M97 70l-25 12 M130 70l22-10 M65 126l90 9 M75 137l90-9"/></svg>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-blue" d="M20 120L95 28l70 92z M110 120l55-70 75 70z"/><path class="doodle" d="M70 58l25-30 25 33 M140 82l25-32 25 35"/><path class="doodle" d="M25 28q8-10 16 0q8-10 16 0"/></svg></div><div class="card-body"><div class="time">07:00</div><h3>弘大集合・出發</h3><p>從弘大出發前往滑雪場。建議前一晚先準備好保暖衣物與隨身用品。</p><div class="links"><a target="_blank" href="https://map.naver.com/">弘大集合點地圖 ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-sage" d="M40 110q25-65 50 0q25-65 50 0q25-65 50 0z"/><circle cx="130" cy="42" r="18" class="doodle fill-yellow"/><path class="doodle" d="M110 40q20-28 40 0 M115 57h30 M115 110h30"/></svg></div><div class="card-body"><div class="time">上午</div><h3>抵達滑雪場・裝備租借</h3><p>領取雪衣、雪褲、雪鞋與雪具，依套裝內容確認是否包含教練課程及纜車票。</p><div class="links"><a target="_blank" href="https://www.snowyland.co.kr/">滑雪活動參考 ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-blue" d="M35 115q50-65 100 0q50-65 90 0z"/><circle cx="125" cy="42" r="14" class="doodle fill-yellow"/><path class="doodle fill-coral" d="M111 58l28 0 12 38-48 0z"/><path class="doodle" d="M112 96l-18 18 M139 96l23 17 M105 70l-25 12 M142 70l25 5 M75 125l115 0"/></svg></div><div class="card-body"><div class="time">10:00–16:30（依套裝調整）</div><h3>滑雪時間</h3><p>安排滑雪教學、午餐及自由練習。初學者建議先熟悉煞車、跌倒與起身方式，再慢慢增加滑行時間。</p><div class="links"><a target="_blank" href="https://www.daemyungresort.com/">大明／Vivaldi Park ↗</a><a target="_blank" href="https://www.elysian.co.kr/">Elysian Gangchon ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle" d="M40 105q40-18 80 0t100 0"/><rect x="90" y="35" width="80" height="75" rx="10" class="doodle fill-yellow"/><path class="doodle" d="M108 35v-12h44v12 M110 65h40 M110 82h28"/></svg></div><div class="card-body"><div class="time">約 17:00–20:00</div><h3>搭車返回弘大</h3><p>預計晚間回到弘大，實際時間依滑雪場接駁班次及路況為準。晚餐後回住宿休息。</p><div class="links"><a target="_blank" href="https://map.naver.com/">弘大晚餐地圖 ↗</a></div></div></article>
+    </div>
+    <div class="note"><strong>裝備提醒：</strong>建議準備發熱衣、保暖襪、防水手套、脖圍及護唇膏。滑雪場、接駁與套裝內容請以實際預訂資訊為準。</div>
+  </section>
+
+  <section class="day-panel" id="day3" role="tabpanel" aria-labelledby="tab3">
+    <div class="day-head">
+      <div><div class="day-no">DAY 03 · THU · 12/31</div><h2>古都散策・跨年夜<br>New Year’s Eve</h2><p>睡飽再出發，晚上迎接新的一年。</p></div>
+      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="韓屋與跨年星星插畫"><path class="doodle fill-yellow" d="M42 83L110 25l68 58v48H42z"/><path class="doodle" d="M30 83l80-68 80 68 M60 88h100 M75 88v43 M145 88v43 M95 104h30v27H95z"/><path class="doodle" d="M25 30l5 9 10 2-10 4-5 9-4-9-10-4 10-2z M185 34l4 8 9 2-9 4-4 8-3-8-8-4 8-2z"/></svg>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-yellow" d="M42 83L110 25l68 58v48H42z"/><path class="doodle" d="M30 83l80-68 80 68 M60 88h100 M75 88v43 M145 88v43 M95 104h30v27H95z"/></svg></div><div class="card-body"><div class="time">睡飽後・約 11:00</div><h3>弘大早午餐</h3><p>前一晚好好休息，睡醒後在弘大找間喜歡的咖啡廳或早午餐店，慢慢開始今天的行程。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/홍대%20브런치">弘大早午餐搜尋 ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-coral" d="M45 110V65l65-43 65 43v45z"/><path class="doodle" d="M30 66l80-54 80 54 M65 72h90 M80 72v38 M140 72v38 M95 87h30v23H95z"/><path class="doodle" d="M25 30q8-10 16 0q8-10 16 0"/></svg></div><div class="card-body"><div class="time">下午・約 13:00</div><h3>景福宮</h3><p>走訪首爾代表性的巨大皇宮，欣賞傳統建築與庭園。可視當天開放情況安排韓服體驗。</p><div class="links"><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Gyeongbokgung+Palace">Google Maps ↗</a><a target="_blank" href="https://www.royalpalace.go.kr/">宮殿官方資訊 ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-sage" d="M35 88l95-58 95 58v42H35z"/><path class="doodle" d="M25 88l105-67 105 67 M55 93h150 M70 93v37 M190 93v37 M105 105h50v25h-50z"/><path class="doodle" d="M45 42q8-10 16 0q8-10 16 0"/></svg></div><div class="card-body"><div class="time">下午・約 15:00</div><h3>北村韓屋村</h3><p>漫步傳統韓屋巷弄，欣賞屋瓦與坡道景色。這裡是住宅區，請留意訪客開放時間並降低音量。</p><div class="links"><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Bukchon+Hanok+Village">Google Maps ↗</a><a target="_blank" href="https://hanok.seoul.go.kr/">韓屋資訊 ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-yellow" d="M75 110q-20-35 10-55q-5-30 25-35q30 5 25 35q30 20 10 55z"/><path class="doodle" d="M105 70q20-18 40 0 M112 88h26 M110 110h30"/><path class="doodle" d="M35 28l5 9 10 2-10 4-5 9-4-9-10-4 10-2z M190 35l5 9 10 2-10 4-5 9-4-9-10-4 10-2z"/></svg></div><div class="card-body"><div class="time">晚上・跨年倒數</div><h3>梨泰院酒吧 Party</h3><p>前往梨泰院酒吧或跨年派對，迎接新年。熱門活動建議事先確認入場規則、票券與交通安排。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/이태원%20바">梨泰院酒吧搜尋 ↗</a><a target="_blank" href="https://map.naver.com/p/search/이태원%20클럽">梨泰院派對搜尋 ↗</a></div></div></article>
+    </div>
+    <div class="note"><strong>小提醒：</strong>景福宮、北村與梨泰院分別有不同開放及交通條件；跨年夜人潮較多，建議先決定派對地點並確認回住宿的交通方式。</div>
+  </section>
+
+  <section class="day-panel" id="day4" role="tabpanel" aria-labelledby="day4tab">
+    <div class="day-head">
+      <div><div class="day-no">DAY 04 · FRI · 01/01</div><h2>冰上漫步・明洞<br>Ice & Myeongdong</h2><p>用溜冰和熱鬧街景開啟新的一年。</p></div>
+      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="冰刀鞋插畫"><path class="doodle fill-blue" d="M55 30q45 0 65 45l35 25q15 10 0 25H65q-20-5-10-25l15-25z"/><path class="doodle" d="M72 45q35 0 48 32 M65 100h92 M55 125q65 15 115-5 M80 55l-8 10 M96 61l-8 10 M112 70l-8 10"/><path class="doodle" d="M30 30l5 8 9 2-9 4-5 8-3-8-8-4 8-2z M185 30l5 8 9 2-9 4-5 8-3-8-8-4 8-2z"/></svg>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle" d="M45 115h170 M70 105q10-50 55-50t55 50"/><circle cx="125" cy="43" r="13" class="doodle fill-yellow"/><path class="doodle" d="M125 56v35 M125 68l-25 20 M125 68l25 20 M125 91l-20 24 M125 91l20 24"/><path class="doodle" d="M35 25l5 8 9 2-9 4-5 8-3-8-8-4 8-2z"/></svg></div><div class="card-body"><div class="time">上午</div><h3>早餐</h3><p>在住宿附近享用早餐，建議吃飽再前往市廳，並預留交通時間。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/홍대%20아침식사">弘大早餐搜尋 ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-blue" d="M65 28q35-15 70 0v75q-35 15-70 0z"/><path class="doodle" d="M90 28v-10 M110 28v-10 M78 60h45 M78 76h45 M45 120h160"/><path class="doodle" d="M155 45q15-15 30 0l-5 25q-10 15-20 0z M150 70l-10 25 M180 70l10 25"/></svg></div><div class="card-body"><div class="time">約 11:00–12:00</div><h3>首爾市政廳戶外溜冰場</h3><p>體驗冬季限定戶外溜冰場。你提供的資訊為每人每小時1,000韓元，含冰鞋、帽子及護具；建議先確認當季場次與預約方式。</p><div class="links"><a target="_blank" href="https://www.seoul.go.kr/">首爾市政府 ↗</a><a target="_blank" href="https://map.naver.com/p/search/서울광장%20스케이트장">溜冰場地圖 ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-coral" d="M60 45h140v80H60z"/><path class="doodle" d="M60 45l70-25 70 25 M90 45v80 M130 45v80 M170 45v80"/><path class="doodle" d="M80 65h20 M120 65h20 M160 65h20"/></svg></div><div class="card-body"><div class="time">中午</div><h3>明洞午餐</h3><p>前往明洞商圈吃午餐，可以選擇韓式料理、刀削麵、餃子或街邊小吃。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/명동%20맛집">明洞美食搜尋 ↗</a><a target="_blank" href="https://map.naver.com/p/search/명동%20칼국수">刀削麵搜尋 ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-yellow" d="M65 25h130v95H65z"/><path class="doodle" d="M80 40h100 M80 55h100 M80 70h65"/><path class="doodle" d="M100 120v12 M160 120v12 M88 132h85"/><circle cx="130" cy="92" r="13" class="doodle fill-coral"/></svg></div><div class="card-body"><div class="time">17:00 場</div><h3>明洞亂打秀 NANTA</h3><p>欣賞以廚房道具、節奏與喜劇表演為主的非語言演出，不懂韓文也能享受。建議提前購票。</p><div class="links"><a target="_blank" href="https://www.nanta.co.kr/">NANTA 官方網站 ↗</a><a target="_blank" href="https://map.naver.com/p/search/명동%20난타극장">劇場地圖 ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-sage" d="M70 45h120v85H70z"/><path class="doodle" d="M90 45v-15h80v15 M95 70h70 M95 90h70 M95 110h45"/><path class="doodle" d="M40 35l5 8 9 2-9 4-5 8-3-8-8-4 8-2z"/></svg></div><div class="card-body"><div class="time">演出後・晚上</div><h3>明洞逛街＋晚餐</h3><p>逛美妝、服飾與伴手禮店，晚餐可安排韓式烤肉或熱呼呼的鍋物。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/명동%20쇼핑">明洞購物地圖 ↗</a><a target="_blank" href="https://map.naver.com/p/search/명동%20맛집">明洞晚餐搜尋 ↗</a></div></div></article>
+    </div>
+    <div class="note"><strong>隨身準備：</strong>自備保暖襪與手套。溜冰場票價、預約及裝備供應請以當季官方公告為準；17:00場NANTA請預先確認票券。</div>
+  </section>
+
+  <section class="day-panel" id="day5" role="tabpanel" aria-labelledby="tab5">
+    <div class="day-head">
+      <div><div class="day-no">DAY 05 · SAT · 01/02</div><h2>聖水・漢江・星空<br>Seoul Slow Day</h2><p>潮流選物、雪橇和城市地標一次收集。</p></div>
+      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="購物袋與雪橇插畫"><path class="doodle fill-yellow" d="M35 55h65l-8 75H43z"/><path class="doodle" d="M50 55q0-28 18-28t18 28"/><path class="doodle fill-blue" d="M125 100q25-45 50 0l20 20h-90z"/><path class="doodle" d="M100 125q45 15 100 0 M140 70l8-10 8 10 M165 55l5-8 5 8"/></svg>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-yellow" d="M55 50h70l-8 75H63z"/><path class="doodle" d="M70 50q0-25 20-25t20 25"/><path class="doodle fill-sage" d="M145 65h65v60h-65z"/><path class="doodle" d="M160 65q0-20 17-20t17 20 M155 88h45"/></svg></div><div class="card-body"><div class="time">上午・約 10:30</div><h3>聖水洞早午餐</h3><p>先在聖水洞吃早午餐，挑選有質感的咖啡廳，享受慢步調的早晨。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/성수동%20브런치">聖水早午餐搜尋 ↗</a><a target="_blank" href="https://map.naver.com/p/search/성수동%20카페">聖水咖啡廳搜尋 ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-coral" d="M70 45h120v75H70z"/><path class="doodle" d="M90 45v-15h80v15 M95 70h70 M95 90h70"/><path class="doodle" d="M35 35l5 8 9 2-9 4-5 8-3-8-8-4 8-2z"/></svg></div><div class="card-body"><div class="time">上午至中午</div><h3>聖水洞逛街・選物</h3><p>探索韓國潮牌、可愛家飾、碗盤、生活選物與快閃店，也可以安排Gelato或甜點。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/성수동%20편집샵">選物店搜尋 ↗</a><a target="_blank" href="https://map.naver.com/p/search/성수동%20젤라또">Gelato搜尋 ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-blue" d="M45 100q35-70 70 0q35-70 70 0l20 25H25z"/><path class="doodle" d="M25 127q90 15 210 0 M100 60l20 20 20-20 M120 80v20"/></svg></div><div class="card-body"><div class="time">下午</div><h3>纛島漢江公園雪橇場</h3><p>體驗漢江公園冬季雪橇場。你提供的票價為每人6,000韓元，可玩雪橇、雪板等設施；實際開放項目依現場公告。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/뚝섬%20한강공원%20눈썰매장">雪橇場地圖 ↗</a><a target="_blank" href="https://hangang.seoul.go.kr/">漢江公園官方資訊 ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-sage" d="M60 65l70-45 70 45v65H60z"/><path class="doodle" d="M45 65l85-55 85 55 M85 75h90 M95 75v55 M165 75v55 M115 90h30v40h-30"/></svg></div><div class="card-body"><div class="time">下午・傍晚</div><h3>奉恩寺</h3><p>走訪位於COEX附近的傳統寺院，欣賞寺廟建築與周圍環境，安排約30～45分鐘。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/봉은사">奉恩寺地圖 ↗</a><a target="_blank" href="https://www.bongeunsa.org/">奉恩寺官方網站 ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-yellow" d="M50 25h160v105H50z"/><path class="doodle" d="M75 42h110 M75 60h110 M75 78h110 M75 96h80"/><path class="doodle" d="M110 25v105 M150 25v105"/></svg></div><div class="card-body"><div class="time">傍晚</div><h3>COEX 星空圖書館</h3><p>欣賞大型書牆與挑高空間，也可以順道逛COEX Mall、找咖啡廳休息。</p><div class="links"><a target="_blank" href="https://www.starfield.co.kr/coexmall/library">星空圖書館資訊 ↗</a><a target="_blank" href="https://map.naver.com/p/search/별마당도서관">Google／Naver地圖 ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-blue" d="M45 115L80 40l35 75z M110 115l40-75 40 75z"/><path class="doodle" d="M35 120h180 M85 40l-5-10 M150 40l5-10 M125 25v-12"/></svg></div><div class="card-body"><div class="time">視時間與體力</div><h3>王陵・宣靖陵（選配）</h3><p>若時間允許，可安排宣靖陵參觀；冬季日落較早，建議先確認開放時間，體力不足可略過。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/선정릉">宣靖陵地圖 ↗</a><a target="_blank" href="https://royaltombs.cha.go.kr/">王陵資訊 ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-coral" d="M65 30h130v95H65z"/><path class="doodle" d="M85 50h90 M85 70h90 M85 90h90 M100 30v95 M160 30v95"/><path class="doodle" d="M35 35l5 8 9 2-9 4-5 8-3-8-8-4 8-2z"/></svg></div><div class="card-body"><div class="time">晚上</div><h3>東大門逛街</h3><p>安排室內商場與晚餐，依想買的商品選擇DOOTA、現代城市奧特萊斯或DDP周邊。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/동대문%20쇼핑">東大門購物地圖 ↗</a><a target="_blank" href="https://www.ddp.or.kr/">DDP官方網站 ↗</a></div></div></article>
+    </div>
+    <div class="note"><strong>動線提醒：</strong>聖水洞與纛島漢江公園相對接近；奉恩寺、COEX在江南一帶。王陵可視時間調整，東大門放在最後一站。各冬季設施請出發前再次確認營運日期、時段與票價。</div>
+  </section>
+
+  <section class="day-panel" id="day6" role="tabpanel" aria-labelledby="tab6">
+    <div class="day-head">
+      <div><div class="day-no">DAY 06 · SUN · 01/03</div><h2>弘大慢慢逛<br>One Last Stroll</h2><p>留給弘大的最後一天，吃喜歡的、買想買的。</p></div>
+      <svg class="day-illustration" viewBox="0 0 220 150" aria-label="咖啡與購物袋插畫"><path class="doodle fill-yellow" d="M40 55h75v65H40z"/><path class="doodle" d="M55 55q0-25 22-25t22 25 M115 70h20q15 0 10 20t-30 10"/><path class="doodle fill-coral" d="M155 70h45l-6 55h-33z"/><path class="doodle" d="M164 70q0-20 13-20t13 20 M55 80h45"/></svg>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-yellow" d="M65 55h75v65H65z"/><path class="doodle" d="M80 55q0-25 22-25t22 25 M140 72h20q15 0 10 20t-30 10"/></svg></div><div class="card-body"><div class="time">上午</div><h3>弘大早午餐・咖啡廳</h3><p>睡飽後在弘大找間喜歡的咖啡廳，享受最後一個首爾早晨。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/홍대%20브런치">弘大早午餐搜尋 ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-sage" d="M55 45h150v80H55z"/><path class="doodle" d="M80 45v-15h100v15 M80 70h100 M80 90h100 M80 110h60"/></svg></div><div class="card-body"><div class="time">中午至下午</div><h3>弘大商圈購物</h3><p>逛服飾、潮牌、文創小店與美妝店，補齊還沒買到的伴手禮。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/홍대%20쇼핑">弘大購物地圖 ↗</a><a target="_blank" href="https://map.naver.com/p/search/홍대%20올리브영">Olive Young搜尋 ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-blue" d="M55 100q20-50 45 0q25-50 50 0q25-50 50 0z"/><path class="doodle" d="M70 55q10-20 20 0 M145 45q10-20 20 0 M100 120h60"/></svg></div><div class="card-body"><div class="time">彈性安排</div><h3>延南洞散步（備案）</h3><p>如果還有時間，可以走到延南洞逛選物店、咖啡廳與小巷，行程保持彈性。</p><div class="links"><a target="_blank" href="https://map.naver.com/p/search/연남동">延南洞地圖 ↗</a><a target="_blank" href="https://map.naver.com/p/search/연남동%20카페">延南洞咖啡廳 ↗</a></div></div></article>
+      <article class="card"><div class="card-top"><svg viewBox="0 0 260 145"><path class="doodle fill-coral" d="M65 45h130v80H65z"/><path class="doodle" d="M85 45v-15h90v15 M85 70h90 M85 90h90"/><path class="doodle" d="M40 25l5 8 9 2-9 4-5 8-3-8-8-4 8-2z"/></svg></div><div class="card-body"><div class="time">依航班時間</div><h3>整理行李・前往機場</h3><p>預留退稅、交通、航空公司報到與安檢時間。依實際航班時間安排離開弘大的時刻。</p><div class="links"><a target="_blank" href="https://www.airport.kr/ap/en/index.do">仁川機場官網 ↗</a><a target="_blank" href="https://www.arex.or.kr/">機場快線 AREX ↗</a></div></div></article>
+    </div>
+    <div class="note"><strong>小提醒：</strong>目前尚未提供回程航班時間，因此最後一天先保留彈性；請依班機時間決定購物截止時間與前往機場方式。</div>
+  </section>
+</main>
+<footer class="footer wrap">
+  <div>✳ MADE FOR A LITTLE WINTER ADVENTURE ✳</div>
+  <div>Seoul · Korea · 2026—2027</div>
+  <p>營運時間、票價、預約與交通資訊請以各景點及服務官方公告為準。</p>
+</footer>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];
+const panels=[...document.querySelectorAll('.day-panel')];
+function activate(id,moveFocus=false){
+  tabs.forEach(tab=>{
+    const selected=tab.dataset.day===id;
+    tab.setAttribute('aria-selected',selected?'true':'false');
+    tab.tabIndex=selected?0:-1;
+    if(selected&&moveFocus)tab.focus();
+  });
+  panels.forEach(panel=>panel.classList.toggle('active',panel.id===id));
+}
+tabs.forEach((tab,index)=>{
+  tab.addEventListener('click',()=>activate(tab.dataset.day));
+  tab.addEventListener('keydown',e=>{
+    let next=index;
+    if(e.key==='ArrowRight')next=(index+1)%tabs.length;
+    else if(e.key==='ArrowLeft')next=(index-1+tabs.length)%tabs.length;
+    else if(e.key==='Home')next=0;
+    else if(e.key==='End')next=tabs.length-1;
+    else return;
+    e.preventDefault();activate(tabs[next].dataset.day,true);
+  });
+});
+tabs.forEach((tab,i)=>tab.tabIndex=i===0?0:-1);
+</script>
+</body>
+</html>
