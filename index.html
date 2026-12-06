@@ -295,65 +295,57 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
         <h3>📍 入境卡 / Q-CODE 住宿與航班填寫條列</h3>
         <table class="info-table">
           <tr>
-            <th>住宿名稱 (Eng)</th>
-            <td>
-              <span id="hotel-en">Hongdae Stay / Airbnb Seoul</span>
-              <button class="copy-badge" onclick="copyText('hotel-en')">複製</button>
-            </td>
-          </tr>
-          <tr>
             <th>住宿地址 (Eng)</th>
             <td>
-              <span id="addr-en">Donggyo-ro, Mapo-gu, Seoul, Republic of Korea</span>
+              <span id="addr-en">365 Changcheon-dong, Seodaemun-gu, Seoul, Republic of Korea</span>
               <button class="copy-badge" onclick="copyText('addr-en')">複製</button>
             </td>
           </tr>
           <tr>
             <th>住宿韓文地址</th>
             <td>
-              <span id="addr-kr">서울특별시 마포구 동교로</span>
+              <span id="addr-kr">서울특별시 서대문구 창천동 365</span>
               <button class="copy-badge" onclick="copyText('addr-kr')">複製</button>
             </td>
           </tr>
           <tr>
             <th>住宿聯絡電話</th>
             <td>
-              <span id="hotel-tel">+82 2-1234-5678</span>
+              <span id="hotel-tel">+82 21057105682</span>
               <button class="copy-badge" onclick="copyText('hotel-tel')">複製</button>
             </td>
           </tr>
           <tr>
             <th>去程航班 / 日期</th>
-            <td>12/29 20:00 桃園(TPE) ➔ 23:30 仁川(ICN)</td>
+            <td>12/29 20:00 桃園(TPE)T1 ➔ 23:30 仁川(ICN)T1</td>
           </tr>
           <tr>
-            <th>入境健康 Q-CODE</th>
-            <td>出發前48小時內可線上申報填寫，或飛機上填寫紙本黃色健康卡。</td>
-          </tr>
+            <th>回程航班 / 日期</th>
+            <td>1/3 20:15 仁川(ICN)T2 ➔ 22:15 桃園(TPE)T1</td>
+          </tr>          
         </table>
         <div class="links" style="margin-top:14px">
-          <a target="_blank" href="https://qcode.kdca.go.kr/">韓國 Q-CODE 申報官網 ↗</a>
-          <a target="_blank" href="https://map.naver.com/">Naver Map 地圖確認 ↗</a>
+          <a target="_blank" href="https://www.e-arrivalcard.go.kr/portal/main/index.do?locale=CH">韓國入境卡e-arrival ↗</a>
         </div>
       </div>
 
       <!-- 可打勾確認清單 -->
       <div class="prep-box">
-        <h3>✅ 行前必備打勾清單 (自動儲存)</h3>
+        <h3>✅ 行前必備打勾清單</h3>
         <ul class="check-list" id="prepChecklist">
-          <li class="check-item"><label><input type="checkbox" data-key="p1"> <span>護照正本（效期 6 個月以上）</span></label></li>
-          <li class="check-item"><label><input type="checkbox" data-key="p2"> <span>WOWPASS / T-money 交通卡</span></label></li>
-          <li class="check-item"><label><input type="checkbox" data-key="p3"> <span>韓國 eSIM / 實體網卡設定確認</span></label></li>
-          <li class="check-item"><label><input type="checkbox" data-key="p4"> <span>海外刷卡高回饋信用卡 / 備用韓元現金</span></label></li>
+          <li class="check-item"><label><input type="checkbox" data-key="p1"> <span>護照正本</span></label></li>
+          <li class="check-item"><label><input type="checkbox" data-key="p2"> <span>T-money 交通卡 (可用APPLE錢包設定，不用買實體卡) </span></label></li>
+          <li class="check-item"><label><input type="checkbox" data-key="p3"> <span>韓國 eSIM、旅平險</span></label></li>
           <li class="check-item"><label><input type="checkbox" data-key="p5"> <span>韓規轉接頭（圓頭 4.8mm）+ 行動電源</span></label></li>
-          <li class="check-item"><label><input type="checkbox" data-key="p6"> <span>發熱衣、羊毛保暖襪、防風防水手套</span></label></li>
+          <li class="check-item"><label><input type="checkbox" data-key="p6"> <span>發熱衣、羊毛保暖襪、滑雪襪、防風防水手套</span></label></li>
           <li class="check-item"><label><input type="checkbox" data-key="p7"> <span>毛帽、圍巾、耳罩（首爾零下抗寒必備）</span></label></li>
+          <li class="check-item"><label><input type="checkbox" data-key="p7"> <span>牙刷牙膏（洗髮精沐浴乳有提供）</span></label></li>          
           <li class="check-item"><label><input type="checkbox" data-key="p8"> <span>保濕乳霜、高保濕護唇膏（韓國冬天極乾）</span></label></li>
-          <li class="check-item"><label><input type="checkbox" data-key="p9"> <span>常用常備藥（腸胃藥、止痛退燒、感冒藥）</span></label></li>
+          <li class="check-item"><label><input type="checkbox" data-key="p9"> <span>常備藥（暈車藥）</span></label></li>
         </ul>
       </div>
     </div>
-    <div class="note"><strong>填寫秘訣：</strong>在飛機上空服員發放的入國申告書（白色卡片）上，住宿地點需填寫完整英文飯店名與地址，建議可直接將上方資訊截圖存入手機相簿備用！</div>
+    <div class="note"><strong>小提醒：</strong>首爾地鐵蠻方便的，預計以地鐵移動為主軸，可以在APPLE錢包加入T-money 交通卡，現場要坐車前再到機台現金加值即可（手機即票卡的概念）</div>
   </section>
 
   <!-- TAB 1: DAY 01 -->
@@ -378,8 +370,7 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
         <div class="card-body">
           <div class="time">18:30</div>
           <h3>桃園機場集合</h3>
-          <p>辦理報到、行李托運，確認護照與登機資料，準備搭乘晚班飛機。</p>
-          <div class="links"><a target="_blank" href="https://www.taoyuan-airport.com/">桃園機場官網 ↗</a></div>
+          <p>辦理報到、行李托運，確認護照與登機資料。</p>
         </div>
       </article>
 
@@ -397,7 +388,6 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
           <div class="time">20:00</div>
           <h3>桃園起飛</h3>
           <p>機上沒有餐點，記得先吃晚餐再出發。</p>
-          <div class="links"><a target="_blank" href="https://www.airport.kr/ap/en/index.do">仁川機場資訊 ↗</a></div>
         </div>
       </article>
 
@@ -413,7 +403,6 @@ h1{font-size:clamp(32px,6vw,58px);letter-spacing:.025em;line-height:1.15;margin:
           <div class="time">23:30</div>
           <h3>抵達首爾</h3>
           <p>預計23:30抵達，完成入境、領取行李後，前往機場接送集合點。</p>
-          <div class="links"><a target="_blank" href="https://www.airport.kr/ap/en/index.do">機場交通資訊 ↗</a></div>
         </div>
       </article>
 
